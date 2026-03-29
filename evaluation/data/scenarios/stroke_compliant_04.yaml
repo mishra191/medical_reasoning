@@ -1,0 +1,117 @@
+scenario_id: "stroke_compliant_04"
+scenario_name: "Stroke - Compliant Non-tPA Eligible (Outside Window)"
+pathway: "stroke"
+patient_id: "eval_patient_016"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival - acute stroke symptoms, onset > 4.5 hours ago"
+    timestamp: "2025-01-15T16:00:00"
+    metadata:
+      chief_complaint: "left_sided_weakness"
+      symptom_onset: "2025-01-15T10:00:00"
+      last_known_well: "2025-01-15T09:50:00"
+      time_from_onset_hours: 6.0
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T16:05:00"
+    metadata:
+      nihss_score: 12
+      deficits: ["left_hemiparesis", "left_facial_droop", "neglect"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T16:06:00"
+    metadata:
+      result: 135
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head"
+    timestamp: "2025-01-15T16:18:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - no hemorrhage, established ischemic changes"
+    timestamp: "2025-01-15T16:25:00"
+    metadata:
+      finding: "no_hemorrhage"
+      early_ischemic_changes: true
+      aspects_score: 6
+
+  - event_id: "e6"
+    event_type: "condition"
+    snomed_code: "202001"
+    description: "Ischemic stroke confirmed - outside tPA window, evaluate for thrombectomy"
+    timestamp: "2025-01-15T16:28:00"
+    metadata:
+      stroke_type: "ischemic"
+      tpa_eligible: false
+      reason: "outside_4.5hr_window"
+
+  - event_id: "e7"
+    event_type: "imaging"
+    snomed_code: "302003"
+    description: "CT angiography head and neck - large vessel occlusion evaluation"
+    timestamp: "2025-01-15T16:35:00"
+    metadata:
+      modality: "CTA"
+      finding: "right_MCA_M1_occlusion"
+
+  - event_id: "e8"
+    event_type: "imaging"
+    snomed_code: "302004"
+    description: "CT perfusion - penumbra assessment"
+    timestamp: "2025-01-15T16:40:00"
+    metadata:
+      modality: "CTP"
+      core_volume_ml: 15
+      penumbra_volume_ml: 80
+      mismatch_ratio: 5.3
+
+  - event_id: "e9"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T16:10:00"
+    metadata:
+      inr: 1.0
+      pt: 12.0
+
+  - event_id: "e10"
+    event_type: "therapeutic"
+    snomed_code: "303003"
+    description: "Mechanical thrombectomy - interventional neuroradiology"
+    timestamp: "2025-01-15T17:15:00"
+    metadata:
+      procedure: "mechanical_thrombectomy"
+      technique: "stent_retriever"
+      tici_score: "2b"
+
+  - event_id: "e11"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "Post-thrombectomy NIHSS"
+    timestamp: "2025-01-15T18:00:00"
+    metadata:
+      nihss_score: 4
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.93
+expected_compliance_score_max: 1.0

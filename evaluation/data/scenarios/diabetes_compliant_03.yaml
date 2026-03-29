@@ -1,0 +1,128 @@
+scenario_id: "diabetes_compliant_03"
+scenario_name: "Diabetes - Compliant High HbA1c Path (Dual Therapy)"
+pathway: "diabetes"
+patient_id: "eval_patient_025"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - new patient with uncontrolled hyperglycemia"
+    timestamp: "2025-01-15T08:00:00"
+    metadata:
+      chief_complaint: "blurred_vision_weight_loss_polyuria"
+      bmi: 34.0
+      random_glucose: 320
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-16T07:30:00"
+    metadata:
+      result: 268
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-16T07:35:00"
+    metadata:
+      result: 10.5
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203002"
+    description: "Type 2 Diabetes Mellitus diagnosed - high HbA1c requiring aggressive management"
+    timestamp: "2025-01-16T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 10.5
+      severity: "uncontrolled"
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel including renal function"
+    timestamp: "2025-01-16T07:40:00"
+    metadata:
+      creatinine: 1.0
+      egfr: 88
+      potassium: 4.2
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-16T07:40:00"
+    metadata:
+      total_cholesterol: 280
+      ldl: 180
+      hdl: 32
+      triglycerides: 350
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID initiated (titrate to 1000mg BID)"
+    timestamp: "2025-01-17T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+      titration_plan: "increase_to_1000mg_BID_in_2_weeks"
+
+  - event_id: "e8"
+    event_type: "medication"
+    snomed_code: "404002"
+    description: "Empagliflozin 10mg PO daily (SGLT2 inhibitor) for dual therapy"
+    timestamp: "2025-01-17T08:00:00"
+    metadata:
+      drug_name: "empagliflozin"
+      dose: "10mg"
+      frequency: "daily"
+      route: "PO"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Diabetic foot examination"
+    timestamp: "2025-01-16T08:30:00"
+    metadata:
+      monofilament_test: "normal_sensation"
+      pedal_pulses: "present_bilateral"
+
+  - event_id: "e10"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education initiated"
+    timestamp: "2025-01-17T10:00:00"
+    metadata:
+      topics: ["blood_glucose_monitoring", "insulin_administration_if_needed", "hypoglycemia_management"]
+
+  - event_id: "e11"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral"
+    timestamp: "2025-01-17T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+      reason: "diabetic_retinopathy_screening"
+      urgency: "within_1_month"
+
+  - event_id: "e12"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition/dietitian referral"
+    timestamp: "2025-01-17T09:15:00"
+    metadata:
+      referral_type: "nutrition"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.93
+expected_compliance_score_max: 1.0

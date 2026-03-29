@@ -1,0 +1,42 @@
+ontology:
+  base_iri: "http://clinical-pathways.org/ontology#"
+  owl_file: "ontology/data/clinical_pathway.owl"
+  reasoner: "hermit"  # hermit or pellet
+
+knowledge_graph:
+  backend: "networkx"
+
+reasoning:
+  temporal:
+    default_tolerance_minutes: 5
+  rules:
+    max_iterations: 100
+  deviation:
+    severity_weights:
+      missing_step: 0.9
+      delayed_step: 0.6
+      wrong_order: 0.8
+      extra_step: 0.2
+      contraindicated_action: 1.0
+      wrong_medication: 0.9
+      wrong_dosage: 0.7
+      temporal_violation: 0.5
+      premature_discharge: 0.85
+
+agents:
+  llm:
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4096
+    temperature: 0.0
+
+fhir:
+  version: "R4"
+
+evaluation:
+  scenarios_dir: "evaluation/data/scenarios"
+  targets:
+    detection_precision: 0.90
+    detection_recall: 0.85
+    type_accuracy: 0.80
+    severity_mae: 0.15
+    temporal_precision_minutes: 10

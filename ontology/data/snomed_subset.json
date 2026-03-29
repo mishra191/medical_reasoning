@@ -1,0 +1,970 @@
+[
+  {
+    "code": "100001",
+    "display": "Clinical finding",
+    "parent_codes": [],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "100002",
+    "display": "Disorder",
+    "parent_codes": ["100001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "100003",
+    "display": "Procedure",
+    "parent_codes": [],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "100004",
+    "display": "Substance",
+    "parent_codes": [],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "100005",
+    "display": "Observable entity",
+    "parent_codes": [],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "100006",
+    "display": "Body structure",
+    "parent_codes": [],
+    "semantic_tag": "body structure"
+  },
+  {
+    "code": "100007",
+    "display": "Qualifier value",
+    "parent_codes": [],
+    "semantic_tag": "qualifier"
+  },
+
+  {
+    "code": "201001",
+    "display": "Systemic inflammatory response syndrome",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "201002",
+    "display": "Sepsis",
+    "parent_codes": ["201001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "201003",
+    "display": "Severe sepsis",
+    "parent_codes": ["201002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "201004",
+    "display": "Septic shock",
+    "parent_codes": ["201003"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "201005",
+    "display": "Bacteremia",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+
+  {
+    "code": "202001",
+    "display": "Cerebrovascular accident",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "202002",
+    "display": "Ischemic stroke",
+    "parent_codes": ["202001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "202003",
+    "display": "Hemorrhagic stroke",
+    "parent_codes": ["202001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "202004",
+    "display": "Transient ischemic attack",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "202005",
+    "display": "Subarachnoid hemorrhage",
+    "parent_codes": ["202003"],
+    "semantic_tag": "disorder"
+  },
+
+  {
+    "code": "203001",
+    "display": "Diabetes mellitus",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "203002",
+    "display": "Type 1 diabetes mellitus",
+    "parent_codes": ["203001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "203003",
+    "display": "Type 2 diabetes mellitus",
+    "parent_codes": ["203001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "203004",
+    "display": "Diabetic ketoacidosis",
+    "parent_codes": ["203001"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "203005",
+    "display": "Hyperglycemia",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "203006",
+    "display": "Hypoglycemia",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+
+  {
+    "code": "204001",
+    "display": "Essential hypertension",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204002",
+    "display": "Chronic kidney disease",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204003",
+    "display": "Renal failure",
+    "parent_codes": ["204002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204004",
+    "display": "Atrial fibrillation",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204005",
+    "display": "Heart failure",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204006",
+    "display": "Pneumonia",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204007",
+    "display": "Urinary tract infection",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+  {
+    "code": "204008",
+    "display": "Chronic obstructive pulmonary disease",
+    "parent_codes": ["100002"],
+    "semantic_tag": "disorder"
+  },
+
+  {
+    "code": "301001",
+    "display": "Laboratory procedure",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301002",
+    "display": "Blood culture collection",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301003",
+    "display": "Serum lactate measurement",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301004",
+    "display": "Complete blood count",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301005",
+    "display": "Basic metabolic panel",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301006",
+    "display": "Coagulation panel",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301007",
+    "display": "Hemoglobin A1c measurement",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301008",
+    "display": "Fasting blood glucose measurement",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301009",
+    "display": "Renal function panel",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301010",
+    "display": "Urinalysis",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "301011",
+    "display": "Arterial blood gas analysis",
+    "parent_codes": ["301001"],
+    "semantic_tag": "procedure"
+  },
+
+  {
+    "code": "302001",
+    "display": "Diagnostic imaging procedure",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "302002",
+    "display": "Computed tomography of head",
+    "parent_codes": ["302001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "302003",
+    "display": "CT angiography of head and neck",
+    "parent_codes": ["302001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "302004",
+    "display": "Chest X-ray",
+    "parent_codes": ["302001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "302005",
+    "display": "MRI of brain",
+    "parent_codes": ["302001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "302006",
+    "display": "Diagnostic ultrasonography",
+    "parent_codes": ["302001"],
+    "semantic_tag": "procedure"
+  },
+
+  {
+    "code": "303001",
+    "display": "Therapeutic procedure",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303002",
+    "display": "Intravenous fluid administration",
+    "parent_codes": ["303001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303003",
+    "display": "Intravenous fluid bolus",
+    "parent_codes": ["303002"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303004",
+    "display": "Endotracheal intubation",
+    "parent_codes": ["303001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303005",
+    "display": "Mechanical ventilation",
+    "parent_codes": ["303001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303006",
+    "display": "Central venous catheter placement",
+    "parent_codes": ["303001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "303007",
+    "display": "Arterial line placement",
+    "parent_codes": ["303001"],
+    "semantic_tag": "procedure"
+  },
+
+  {
+    "code": "304001",
+    "display": "Assessment procedure",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304002",
+    "display": "Triage assessment",
+    "parent_codes": ["304001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304003",
+    "display": "Neurological assessment",
+    "parent_codes": ["304001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304004",
+    "display": "NIH Stroke Scale assessment",
+    "parent_codes": ["304003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304005",
+    "display": "Glasgow Coma Scale assessment",
+    "parent_codes": ["304003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304006",
+    "display": "Sepsis screening",
+    "parent_codes": ["304001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304007",
+    "display": "Diabetic foot examination",
+    "parent_codes": ["304001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "304008",
+    "display": "Blood pressure monitoring",
+    "parent_codes": ["304001"],
+    "semantic_tag": "procedure"
+  },
+
+  {
+    "code": "305001",
+    "display": "Consultation procedure",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "305002",
+    "display": "Neurosurgery consultation",
+    "parent_codes": ["305001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "305003",
+    "display": "Ophthalmology referral",
+    "parent_codes": ["305001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "305004",
+    "display": "Endocrinology referral",
+    "parent_codes": ["305001"],
+    "semantic_tag": "procedure"
+  },
+  {
+    "code": "305005",
+    "display": "Admission to intensive care unit",
+    "parent_codes": ["100003"],
+    "semantic_tag": "procedure"
+  },
+
+  {
+    "code": "401001",
+    "display": "Antibiotic agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401002",
+    "display": "Broad-spectrum antibiotic",
+    "parent_codes": ["401001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401003",
+    "display": "Ceftriaxone",
+    "parent_codes": ["401002"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401004",
+    "display": "Piperacillin-tazobactam",
+    "parent_codes": ["401002"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401005",
+    "display": "Meropenem",
+    "parent_codes": ["401002"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401006",
+    "display": "Vancomycin",
+    "parent_codes": ["401002"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401007",
+    "display": "Narrow-spectrum antibiotic",
+    "parent_codes": ["401001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401008",
+    "display": "Amoxicillin",
+    "parent_codes": ["401007"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "401009",
+    "display": "Azithromycin",
+    "parent_codes": ["401007"],
+    "semantic_tag": "substance"
+  },
+
+  {
+    "code": "402001",
+    "display": "Vasopressor agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "402002",
+    "display": "Norepinephrine",
+    "parent_codes": ["402001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "402003",
+    "display": "Vasopressin",
+    "parent_codes": ["402001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "402004",
+    "display": "Dopamine",
+    "parent_codes": ["402001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "402005",
+    "display": "Epinephrine",
+    "parent_codes": ["402001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "402006",
+    "display": "Phenylephrine",
+    "parent_codes": ["402001"],
+    "semantic_tag": "substance"
+  },
+
+  {
+    "code": "403001",
+    "display": "Thrombolytic agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403002",
+    "display": "Alteplase",
+    "parent_codes": ["403001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403003",
+    "display": "Antiplatelet agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403004",
+    "display": "Aspirin",
+    "parent_codes": ["403003"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403005",
+    "display": "Clopidogrel",
+    "parent_codes": ["403003"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403006",
+    "display": "Anticoagulant agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403007",
+    "display": "Heparin",
+    "parent_codes": ["403006"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403008",
+    "display": "Warfarin",
+    "parent_codes": ["403006"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "403009",
+    "display": "Apixaban",
+    "parent_codes": ["403006"],
+    "semantic_tag": "substance"
+  },
+
+  {
+    "code": "404001",
+    "display": "Antidiabetic agent",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404002",
+    "display": "Metformin",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404003",
+    "display": "Insulin",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404004",
+    "display": "Insulin glargine",
+    "parent_codes": ["404003"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404005",
+    "display": "Insulin lispro",
+    "parent_codes": ["404003"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404006",
+    "display": "Insulin aspart",
+    "parent_codes": ["404003"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404007",
+    "display": "SGLT2 inhibitor",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404008",
+    "display": "Empagliflozin",
+    "parent_codes": ["404007"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404009",
+    "display": "Dapagliflozin",
+    "parent_codes": ["404007"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404010",
+    "display": "GLP-1 receptor agonist",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404011",
+    "display": "Semaglutide",
+    "parent_codes": ["404010"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404012",
+    "display": "Liraglutide",
+    "parent_codes": ["404010"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404013",
+    "display": "Sulfonylurea",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404014",
+    "display": "Glipizide",
+    "parent_codes": ["404013"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404015",
+    "display": "Glyburide",
+    "parent_codes": ["404013"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404016",
+    "display": "DPP-4 inhibitor",
+    "parent_codes": ["404001"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "404017",
+    "display": "Sitagliptin",
+    "parent_codes": ["404016"],
+    "semantic_tag": "substance"
+  },
+
+  {
+    "code": "405001",
+    "display": "Acetaminophen",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "405002",
+    "display": "Normal saline",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "405003",
+    "display": "Lactated Ringer's solution",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "405004",
+    "display": "Potassium chloride",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+  {
+    "code": "405005",
+    "display": "Dextrose",
+    "parent_codes": ["100004"],
+    "semantic_tag": "substance"
+  },
+
+  {
+    "code": "501001",
+    "display": "Vital sign observable",
+    "parent_codes": ["100005"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501002",
+    "display": "Heart rate",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501003",
+    "display": "Systolic blood pressure",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501004",
+    "display": "Diastolic blood pressure",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501005",
+    "display": "Respiratory rate",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501006",
+    "display": "Body temperature",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501007",
+    "display": "Oxygen saturation",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "501008",
+    "display": "Pain score",
+    "parent_codes": ["501001"],
+    "semantic_tag": "observable"
+  },
+
+  {
+    "code": "502001",
+    "display": "Laboratory observable",
+    "parent_codes": ["100005"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502002",
+    "display": "Serum lactate level",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502003",
+    "display": "Blood glucose level",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502004",
+    "display": "Hemoglobin A1c level",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502005",
+    "display": "Serum creatinine level",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502006",
+    "display": "Estimated glomerular filtration rate",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502007",
+    "display": "International normalized ratio",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502008",
+    "display": "Platelet count",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502009",
+    "display": "White blood cell count",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+  {
+    "code": "502010",
+    "display": "Serum potassium level",
+    "parent_codes": ["502001"],
+    "semantic_tag": "observable"
+  },
+
+  {
+    "code": "503001",
+    "display": "Fever",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "503002",
+    "display": "Tachycardia",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "503003",
+    "display": "Hypotension",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "503004",
+    "display": "Altered mental status",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "503005",
+    "display": "Focal neurological deficit",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+  {
+    "code": "503006",
+    "display": "Positive blood culture finding",
+    "parent_codes": ["100001"],
+    "semantic_tag": "finding"
+  },
+
+  {
+    "code": "601001",
+    "display": "Brain structure",
+    "parent_codes": ["100006"],
+    "semantic_tag": "body structure"
+  },
+  {
+    "code": "601002",
+    "display": "Kidney structure",
+    "parent_codes": ["100006"],
+    "semantic_tag": "body structure"
+  },
+  {
+    "code": "601003",
+    "display": "Pancreas structure",
+    "parent_codes": ["100006"],
+    "semantic_tag": "body structure"
+  },
+  {
+    "code": "601004",
+    "display": "Blood vessel structure",
+    "parent_codes": ["100006"],
+    "semantic_tag": "body structure"
+  },
+  {
+    "code": "601005",
+    "display": "Heart structure",
+    "parent_codes": ["100006"],
+    "semantic_tag": "body structure"
+  },
+
+  {
+    "code": "701001",
+    "display": "Gram-positive organism",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+  {
+    "code": "701002",
+    "display": "Gram-negative organism",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+  {
+    "code": "701003",
+    "display": "Broad-spectrum",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+  {
+    "code": "701004",
+    "display": "Narrow-spectrum",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+  {
+    "code": "701005",
+    "display": "Emergency",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+  {
+    "code": "701006",
+    "display": "Routine",
+    "parent_codes": ["100007"],
+    "semantic_tag": "qualifier"
+  },
+
+  {
+    "code": "801001",
+    "display": "Sepsis care situation",
+    "parent_codes": [],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801002",
+    "display": "Patient at risk for sepsis",
+    "parent_codes": ["801001"],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801003",
+    "display": "Stroke care situation",
+    "parent_codes": [],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801004",
+    "display": "Patient within thrombolysis treatment window",
+    "parent_codes": ["801003"],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801005",
+    "display": "Diabetes management situation",
+    "parent_codes": [],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801006",
+    "display": "Patient on insulin therapy",
+    "parent_codes": ["801005"],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801007",
+    "display": "Antibiotic therapy initiated",
+    "parent_codes": ["801001"],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801008",
+    "display": "Vasopressor therapy initiated",
+    "parent_codes": ["801001"],
+    "semantic_tag": "situation"
+  },
+  {
+    "code": "801009",
+    "display": "Patient outside thrombolysis treatment window",
+    "parent_codes": ["801003"],
+    "semantic_tag": "situation"
+  }
+]

@@ -1,0 +1,89 @@
+scenario_id: "diabetes_compliant_02"
+scenario_name: "Diabetes - Compliant with HbA1c < 6.5 (No Diabetes Diagnosis)"
+pathway: "diabetes"
+patient_id: "eval_patient_024"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - routine screening, risk factors present"
+    timestamp: "2025-01-15T10:00:00"
+    metadata:
+      chief_complaint: "routine_annual_exam"
+      bmi: 29.8
+      family_history: "type2_diabetes_mother"
+      age: 52
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T10:10:00"
+    metadata:
+      result: 108
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T10:12:00"
+    metadata:
+      result: 5.9
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Risk assessment and prediabetes counseling"
+    timestamp: "2025-01-15T15:00:00"
+    metadata:
+      classification: "prediabetes"
+      hba1c_range: "5.7-6.4"
+      recommendation: "lifestyle_modification"
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T10:15:00"
+    metadata:
+      creatinine: 0.8
+      egfr: 102
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T10:15:00"
+    metadata:
+      total_cholesterol: 210
+      ldl: 130
+      hdl: 45
+      triglycerides: 165
+
+  - event_id: "e7"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition counseling referral for weight management"
+    timestamp: "2025-01-15T15:30:00"
+    metadata:
+      referral_type: "nutrition"
+      reason: "prediabetes_lifestyle_intervention"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Lifestyle modification plan documented"
+    timestamp: "2025-01-15T15:45:00"
+    metadata:
+      exercise_goal: "150min_moderate_per_week"
+      weight_loss_goal: "7_percent_body_weight"
+      followup: "3_months"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.93
+expected_compliance_score_max: 1.0

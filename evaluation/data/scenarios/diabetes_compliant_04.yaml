@@ -1,0 +1,135 @@
+scenario_id: "diabetes_compliant_04"
+scenario_name: "Diabetes - Compliant with All Referrals"
+pathway: "diabetes"
+patient_id: "eval_patient_026"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - newly diagnosed type 2 diabetes"
+    timestamp: "2025-01-15T11:00:00"
+    metadata:
+      chief_complaint: "elevated_glucose_on_routine_labs"
+      bmi: 30.2
+      age: 58
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T07:30:00"
+    metadata:
+      result: 152
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T07:35:00"
+    metadata:
+      result: 7.8
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed"
+    timestamp: "2025-01-15T11:30:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 7.8
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      creatinine: 0.85
+      egfr: 98
+      potassium: 4.0
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      total_cholesterol: 230
+      ldl: 145
+      hdl: 40
+      triglycerides: 195
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID initiated"
+    timestamp: "2025-01-16T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Comprehensive diabetic foot examination"
+    timestamp: "2025-01-15T11:45:00"
+    metadata:
+      monofilament_test: "normal"
+      vibration_sense: "normal"
+      pedal_pulses: "present"
+      skin_exam: "intact_no_ulcers"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["blood_glucose_monitoring", "diet", "exercise", "sick_day_management"]
+
+  - event_id: "e10"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral for dilated eye exam"
+    timestamp: "2025-01-16T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+      reason: "baseline_diabetic_retinopathy_screening"
+
+  - event_id: "e11"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition/dietitian referral for medical nutrition therapy"
+    timestamp: "2025-01-16T09:15:00"
+    metadata:
+      referral_type: "nutrition"
+      reason: "medical_nutrition_therapy"
+
+  - event_id: "e12"
+    event_type: "therapeutic"
+    snomed_code: "303006"
+    description: "Podiatry referral for ongoing foot care"
+    timestamp: "2025-01-16T09:30:00"
+    metadata:
+      referral_type: "podiatry"
+      reason: "diabetic_foot_care"
+
+  - event_id: "e13"
+    event_type: "therapeutic"
+    snomed_code: "303007"
+    description: "Diabetes educator referral for ongoing DSME"
+    timestamp: "2025-01-16T09:45:00"
+    metadata:
+      referral_type: "diabetes_education"
+      reason: "comprehensive_dsme_program"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.95
+expected_compliance_score_max: 1.0

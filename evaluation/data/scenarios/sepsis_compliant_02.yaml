@@ -1,0 +1,93 @@
+scenario_id: "sepsis_compliant_02"
+scenario_name: "Sepsis - Compliant with Lactate < 2 (No Repeat Needed)"
+pathway: "sepsis"
+patient_id: "eval_patient_002"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition - qSOFA >= 2"
+    timestamp: "2025-01-15T10:00:00"
+    metadata:
+      respiratory_rate: 24
+      systolic_bp: 88
+      altered_mentation: true
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets from separate sites"
+    timestamp: "2025-01-15T10:08:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "peripheral_iv"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T10:10:00"
+    metadata:
+      result: 1.4
+      unit: "mmol/L"
+
+  - event_id: "e4"
+    event_type: "medication"
+    snomed_code: "401002"
+    description: "Broad-spectrum antibiotic - Vancomycin 1.5g IV"
+    timestamp: "2025-01-15T10:40:00"
+    metadata:
+      drug_name: "vancomycin"
+      dose: "1.5g"
+      route: "IV"
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "401003"
+    description: "Broad-spectrum antibiotic - Cefepime 2g IV"
+    timestamp: "2025-01-15T10:42:00"
+    metadata:
+      drug_name: "cefepime"
+      dose: "2g"
+      route: "IV"
+
+  - event_id: "e6"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T10:15:00"
+    metadata:
+      fluid_type: "lactated_ringers"
+      volume_ml: 2400
+      rate_ml_hr: 999
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T10:20:00"
+    metadata: {}
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment post-fluid bolus"
+    timestamp: "2025-01-15T11:15:00"
+    metadata:
+      map: 68
+      heart_rate: 102
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T11:00:00"
+    metadata:
+      suspected_source: "pneumonia"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.95
+expected_compliance_score_max: 1.0

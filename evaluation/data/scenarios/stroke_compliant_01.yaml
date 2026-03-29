@@ -1,0 +1,106 @@
+scenario_id: "stroke_compliant_01"
+scenario_name: "Stroke - Fully Compliant, tPA Within 60 Minutes"
+pathway: "stroke"
+patient_id: "eval_patient_013"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation - acute onset left-sided weakness"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "left_sided_weakness"
+      symptom_onset: "2025-01-15T08:30:00"
+      last_known_well: "2025-01-15T08:25:00"
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T09:05:00"
+    metadata:
+      nihss_score: 14
+      deficits: ["left_facial_droop", "left_arm_weakness", "left_leg_weakness", "dysarthria"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T09:06:00"
+    metadata:
+      result: 128
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head - completed"
+    timestamp: "2025-01-15T09:18:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation by radiologist - no hemorrhage"
+    timestamp: "2025-01-15T09:25:00"
+    metadata:
+      finding: "no_acute_hemorrhage"
+      early_ischemic_changes: false
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies - PT/INR"
+    timestamp: "2025-01-15T09:10:00"
+    metadata:
+      inr: 1.0
+      pt: 12.5
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T09:10:00"
+    metadata:
+      platelets: 245000
+
+  - event_id: "e8"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) 0.9mg/kg - 10% bolus followed by 1hr infusion"
+    timestamp: "2025-01-15T09:45:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 72
+      bolus_mg: 7.2
+      infusion_mg: 64.8
+      route: "IV"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "Post-tPA NIHSS reassessment"
+    timestamp: "2025-01-15T10:50:00"
+    metadata:
+      nihss_score: 8
+
+  - event_id: "e10"
+    event_type: "imaging"
+    snomed_code: "302002"
+    description: "Follow-up CT head at 24 hours"
+    timestamp: "2025-01-16T09:45:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      finding: "no_hemorrhagic_transformation"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.95
+expected_compliance_score_max: 1.0

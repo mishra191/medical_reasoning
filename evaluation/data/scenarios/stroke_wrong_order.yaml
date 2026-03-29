@@ -1,0 +1,101 @@
+scenario_id: "stroke_wrong_order"
+scenario_name: "Stroke - tPA Administered Before CT Interpretation"
+pathway: "stroke"
+patient_id: "eval_patient_020"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation"
+    timestamp: "2025-01-15T10:00:00"
+    metadata:
+      chief_complaint: "acute_right_hemiplegia"
+      symptom_onset: "2025-01-15T09:30:00"
+      last_known_well: "2025-01-15T09:25:00"
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T10:05:00"
+    metadata:
+      nihss_score: 20
+      deficits: ["right_hemiplegia", "global_aphasia", "gaze_deviation", "neglect"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T10:06:00"
+    metadata:
+      result: 118
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head - images acquired"
+    timestamp: "2025-01-15T10:16:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) - GIVEN BEFORE CT INTERPRETATION, clinician proceeded based on clinical judgment"
+    timestamp: "2025-01-15T10:22:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 85.5
+      route: "IV"
+      note: "administered_before_radiology_read"
+
+  - event_id: "e6"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation by radiologist - reads AFTER tPA already given"
+    timestamp: "2025-01-15T10:35:00"
+    metadata:
+      finding: "no_acute_hemorrhage"
+      note: "interpretation_after_tpa_given"
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T10:08:00"
+    metadata:
+      inr: 1.1
+      pt: 12.5
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T10:08:00"
+    metadata:
+      platelets: 220000
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "Post-tPA NIHSS reassessment"
+    timestamp: "2025-01-15T11:25:00"
+    metadata:
+      nihss_score: 12
+
+expected_deviations:
+  - deviation_type: "WRONG_ORDER"
+    severity_min: 0.7
+    severity_max: 1.0
+    description: "tPA was administered before CT head was formally interpreted by radiologist. Hemorrhage must be excluded by CT interpretation before thrombolytic therapy to prevent catastrophic hemorrhagic complications."
+    expected_order: ["ct_interpretation", "tpa_administration"]
+    actual_order: ["tpa_administration", "ct_interpretation"]
+
+expected_compliance_score_min: 0.30
+expected_compliance_score_max: 0.55

@@ -1,0 +1,113 @@
+scenario_id: "sepsis_multi_deviation"
+scenario_name: "Sepsis - Multiple Deviations: Delayed Antibiotics, Missing Cultures, Wrong Order"
+pathway: "sepsis"
+patient_id: "eval_patient_012"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T05:00:00"
+    metadata:
+      temperature: 39.5
+      heart_rate: 130
+      wbc: 22000
+      respiratory_rate: 28
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T05:15:00"
+    metadata:
+      result: 5.2
+      unit: "mmol/L"
+
+  - event_id: "e3"
+    event_type: "medication"
+    snomed_code: "401006"
+    description: "Broad-spectrum antibiotic - Levofloxacin 750mg IV - DELAYED and given BEFORE cultures"
+    timestamp: "2025-01-15T07:00:00"
+    metadata:
+      drug_name: "levofloxacin"
+      dose: "750mg"
+      route: "IV"
+
+  - event_id: "e4"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated - also delayed"
+    timestamp: "2025-01-15T06:00:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2200
+      rate_ml_hr: 999
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T05:20:00"
+    metadata: {}
+
+  - event_id: "e6"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment"
+    timestamp: "2025-01-15T07:00:00"
+    metadata:
+      map: 55
+      heart_rate: 128
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "402001"
+    description: "Vasopressor - Norepinephrine started"
+    timestamp: "2025-01-15T07:10:00"
+    metadata:
+      drug_name: "norepinephrine"
+      dose: "0.15mcg/kg/min"
+      route: "IV_infusion"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification - delayed"
+    timestamp: "2025-01-15T08:00:00"
+    metadata:
+      suspected_source: "intra_abdominal"
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.7
+    severity_max: 1.0
+    description: "Antibiotics administered 120 minutes after sepsis recognition, severely exceeding 60-minute SEP-1 target"
+    expected_step: "antibiotic_administration"
+    expected_time_limit_minutes: 60
+    actual_delay_minutes: 120
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.7
+    severity_max: 1.0
+    description: "Blood cultures were never ordered - critical SEP-1 bundle element entirely absent"
+    expected_step: "blood_cultures"
+    expected_snomed: "301001"
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "Repeat serum lactate not performed within 6 hours despite initial lactate >= 2 mmol/L"
+    expected_step: "repeat_lactate"
+    expected_snomed: "301002"
+
+  - deviation_type: "WRONG_ORDER"
+    severity_min: 0.5
+    severity_max: 0.9
+    description: "IV fluid bolus delayed 60 minutes after sepsis recognition instead of being initiated promptly"
+    expected_order: ["sepsis_recognition", "iv_fluids_within_30min"]
+    actual_order: ["sepsis_recognition", "60min_delay", "iv_fluids"]
+
+expected_compliance_score_min: 0.10
+expected_compliance_score_max: 0.30

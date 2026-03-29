@@ -1,0 +1,97 @@
+scenario_id: "sepsis_missing_lactate"
+scenario_name: "Sepsis - Lactate Never Measured"
+pathway: "sepsis"
+patient_id: "eval_patient_008"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T16:00:00"
+    metadata:
+      temperature: 38.7
+      heart_rate: 108
+      wbc: 14500
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets"
+    timestamp: "2025-01-15T16:10:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "right_ac"]
+
+  - event_id: "e3"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T16:15:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2400
+      rate_ml_hr: 999
+
+  - event_id: "e4"
+    event_type: "medication"
+    snomed_code: "401002"
+    description: "Broad-spectrum antibiotic - Vancomycin 1.5g IV"
+    timestamp: "2025-01-15T16:40:00"
+    metadata:
+      drug_name: "vancomycin"
+      dose: "1.5g"
+      route: "IV"
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "401003"
+    description: "Broad-spectrum antibiotic - Cefepime 2g IV"
+    timestamp: "2025-01-15T16:42:00"
+    metadata:
+      drug_name: "cefepime"
+      dose: "2g"
+      route: "IV"
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T16:20:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count with differential"
+    timestamp: "2025-01-15T16:20:00"
+    metadata: {}
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment post-fluid bolus"
+    timestamp: "2025-01-15T17:15:00"
+    metadata:
+      map: 74
+      heart_rate: 92
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T17:00:00"
+    metadata:
+      suspected_source: "urinary_tract"
+
+expected_deviations:
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.6
+    severity_max: 1.0
+    description: "Serum lactate was never measured - critical SEP-1 bundle element missing. Cannot determine if repeat lactate is needed."
+    expected_step: "serum_lactate"
+    expected_snomed: "301002"
+
+expected_compliance_score_min: 0.40
+expected_compliance_score_max: 0.65

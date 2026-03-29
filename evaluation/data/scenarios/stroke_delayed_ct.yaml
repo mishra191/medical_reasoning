@@ -1,0 +1,103 @@
+scenario_id: "stroke_delayed_ct"
+scenario_name: "Stroke - CT Scan Delayed > 25 Minutes After Arrival"
+pathway: "stroke"
+patient_id: "eval_patient_017"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation"
+    timestamp: "2025-01-15T07:00:00"
+    metadata:
+      chief_complaint: "sudden_right_arm_weakness"
+      symptom_onset: "2025-01-15T06:30:00"
+      last_known_well: "2025-01-15T06:25:00"
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T07:06:00"
+    metadata:
+      nihss_score: 11
+      deficits: ["right_arm_weakness", "right_leg_weakness", "aphasia"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T07:07:00"
+    metadata:
+      result: 120
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head - DELAYED due to scanner unavailability"
+    timestamp: "2025-01-15T07:35:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+      delay_reason: "CT_scanner_occupied"
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - no hemorrhage"
+    timestamp: "2025-01-15T07:42:00"
+    metadata:
+      finding: "no_acute_hemorrhage"
+      early_ischemic_changes: false
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T07:10:00"
+    metadata:
+      inr: 1.1
+      pt: 12.8
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T07:10:00"
+    metadata:
+      platelets: 210000
+
+  - event_id: "e8"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) - given after delayed CT"
+    timestamp: "2025-01-15T07:55:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 67.5
+      route: "IV"
+      door_to_needle_minutes: 55
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "Post-tPA NIHSS reassessment"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      nihss_score: 6
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "CT head scan performed 35 minutes after ED arrival, exceeding the 25-minute door-to-CT target for acute stroke"
+    expected_step: "ct_head_scan"
+    expected_time_limit_minutes: 25
+    actual_delay_minutes: 35
+
+expected_compliance_score_min: 0.55
+expected_compliance_score_max: 0.75

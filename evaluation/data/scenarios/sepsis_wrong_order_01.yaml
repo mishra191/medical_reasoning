@@ -1,0 +1,99 @@
+scenario_id: "sepsis_wrong_order_01"
+scenario_name: "Sepsis - Antibiotics Before Cultures (Wrong Order)"
+pathway: "sepsis"
+patient_id: "eval_patient_009"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T11:00:00"
+    metadata:
+      temperature: 39.3
+      heart_rate: 122
+      wbc: 20000
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T11:08:00"
+    metadata:
+      result: 3.5
+      unit: "mmol/L"
+
+  - event_id: "e3"
+    event_type: "medication"
+    snomed_code: "401001"
+    description: "Broad-spectrum antibiotic - Piperacillin/Tazobactam 4.5g IV - GIVEN BEFORE CULTURES"
+    timestamp: "2025-01-15T11:20:00"
+    metadata:
+      drug_name: "piperacillin_tazobactam"
+      dose: "4.5g"
+      route: "IV"
+
+  - event_id: "e4"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn AFTER antibiotics - compromised specimen"
+    timestamp: "2025-01-15T11:35:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "right_ac"]
+      note: "drawn_after_antibiotics"
+
+  - event_id: "e5"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T11:15:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2100
+      rate_ml_hr: 999
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T11:10:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment"
+    timestamp: "2025-01-15T12:15:00"
+    metadata:
+      map: 70
+      heart_rate: 100
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Repeat serum lactate"
+    timestamp: "2025-01-15T14:50:00"
+    metadata:
+      result: 1.9
+      unit: "mmol/L"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T12:00:00"
+    metadata:
+      suspected_source: "pneumonia"
+
+expected_deviations:
+  - deviation_type: "WRONG_ORDER"
+    severity_min: 0.5
+    severity_max: 0.9
+    description: "Antibiotics administered before blood cultures were drawn. Blood cultures should be obtained prior to antibiotic administration to avoid compromising culture sensitivity."
+    expected_order: ["blood_cultures", "antibiotic_administration"]
+    actual_order: ["antibiotic_administration", "blood_cultures"]
+
+expected_compliance_score_min: 0.45
+expected_compliance_score_max: 0.70

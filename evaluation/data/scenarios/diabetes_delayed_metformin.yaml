@@ -1,0 +1,112 @@
+scenario_id: "diabetes_delayed_metformin"
+scenario_name: "Diabetes - Metformin Started > 5 Days After Diagnosis"
+pathway: "diabetes"
+patient_id: "eval_patient_027"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "elevated_glucose_polyuria"
+      bmi: 31.0
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T09:10:00"
+    metadata:
+      result: 195
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T09:15:00"
+    metadata:
+      result: 8.5
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 8.5
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T09:20:00"
+    metadata:
+      creatinine: 0.9
+      egfr: 92
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T09:20:00"
+    metadata:
+      total_cholesterol: 255
+      ldl: 160
+      hdl: 36
+      triglycerides: 240
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Diabetic foot examination"
+    timestamp: "2025-01-15T09:40:00"
+    metadata:
+      monofilament_test: "normal"
+      pedal_pulses: "present"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["diet", "exercise", "blood_glucose_monitoring"]
+
+  - event_id: "e9"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral"
+    timestamp: "2025-01-16T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+
+  - event_id: "e10"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID - DELAYED start, 8 days after diagnosis"
+    timestamp: "2025-01-23T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+      delay_reason: "awaiting_follow_up_appointment"
+      days_since_diagnosis: 8
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "Metformin therapy initiated 8 days after diabetes diagnosis, exceeding the recommended 5-day initiation window. First-line pharmacotherapy should begin promptly after diagnosis."
+    expected_step: "metformin_initiation"
+    expected_time_limit_days: 5
+    actual_delay_days: 8
+
+expected_compliance_score_min: 0.55
+expected_compliance_score_max: 0.75

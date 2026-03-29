@@ -1,0 +1,117 @@
+scenario_id: "diabetes_compliant_01"
+scenario_name: "Diabetes - Fully Compliant Standard Pathway"
+pathway: "diabetes"
+patient_id: "eval_patient_023"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - patient presents with polyuria, polydipsia, fatigue"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "polyuria_polydipsia_fatigue"
+      bmi: 32.5
+      family_history: "type2_diabetes_father"
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T09:15:00"
+    metadata:
+      result: 185
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T09:20:00"
+    metadata:
+      result: 8.2
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed based on HbA1c >= 6.5% and FBG >= 126"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 8.2
+      fasting_glucose: 185
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel including renal function"
+    timestamp: "2025-01-15T09:25:00"
+    metadata:
+      creatinine: 0.9
+      egfr: 95
+      unit: "mL/min/1.73m2"
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T09:25:00"
+    metadata:
+      total_cholesterol: 245
+      ldl: 155
+      hdl: 38
+      triglycerides: 210
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID initiated"
+    timestamp: "2025-01-16T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education (DSME) initiated"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["blood_glucose_monitoring", "diet", "exercise", "medication_adherence"]
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Diabetic foot examination"
+    timestamp: "2025-01-15T09:45:00"
+    metadata:
+      monofilament_test: "normal_sensation"
+      pedal_pulses: "present_bilateral"
+      skin_integrity: "intact"
+
+  - event_id: "e10"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral for diabetic retinopathy screening"
+    timestamp: "2025-01-16T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+      reason: "diabetic_retinopathy_screening"
+
+  - event_id: "e11"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition/dietitian referral"
+    timestamp: "2025-01-16T09:15:00"
+    metadata:
+      referral_type: "nutrition"
+      reason: "medical_nutrition_therapy"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.95
+expected_compliance_score_max: 1.0

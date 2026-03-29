@@ -1,0 +1,93 @@
+scenario_id: "stroke_missing_nihss"
+scenario_name: "Stroke - NIHSS Assessment Never Performed"
+pathway: "stroke"
+patient_id: "eval_patient_019"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation"
+    timestamp: "2025-01-15T18:00:00"
+    metadata:
+      chief_complaint: "sudden_left_arm_weakness"
+      symptom_onset: "2025-01-15T17:20:00"
+      last_known_well: "2025-01-15T17:15:00"
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T18:05:00"
+    metadata:
+      result: 132
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head"
+    timestamp: "2025-01-15T18:18:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e4"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - no hemorrhage"
+    timestamp: "2025-01-15T18:25:00"
+    metadata:
+      finding: "no_acute_hemorrhage"
+      early_ischemic_changes: false
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T18:08:00"
+    metadata:
+      inr: 1.0
+      pt: 12.0
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T18:08:00"
+    metadata:
+      platelets: 260000
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) given without formal NIHSS scoring"
+    timestamp: "2025-01-15T18:50:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 63
+      route: "IV"
+      door_to_needle_minutes: 50
+      note: "no_nihss_documented"
+
+  - event_id: "e8"
+    event_type: "imaging"
+    snomed_code: "302002"
+    description: "Follow-up CT head at 24 hours"
+    timestamp: "2025-01-16T18:50:00"
+    metadata:
+      finding: "small_right_mca_infarct"
+
+expected_deviations:
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "NIHSS assessment was never performed. Standardized stroke severity scoring is required for treatment decisions, prognostication, and quality reporting."
+    expected_step: "nihss_assessment"
+    expected_snomed: "304005"
+
+expected_compliance_score_min: 0.45
+expected_compliance_score_max: 0.70

@@ -1,0 +1,110 @@
+scenario_id: "diabetes_missing_referral"
+scenario_name: "Diabetes - Ophthalmology Referral Missing"
+pathway: "diabetes"
+patient_id: "eval_patient_031"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "elevated_blood_glucose"
+      bmi: 30.8
+      age: 50
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T07:30:00"
+    metadata:
+      result: 178
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T07:35:00"
+    metadata:
+      result: 7.9
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 7.9
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      creatinine: 0.85
+      egfr: 96
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      total_cholesterol: 235
+      ldl: 148
+      hdl: 39
+      triglycerides: 200
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID initiated"
+    timestamp: "2025-01-16T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Diabetic foot examination"
+    timestamp: "2025-01-15T09:30:00"
+    metadata:
+      monofilament_test: "normal"
+      pedal_pulses: "present"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["diet", "exercise", "monitoring", "medication_adherence"]
+
+  - event_id: "e10"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition referral"
+    timestamp: "2025-01-16T09:15:00"
+    metadata:
+      referral_type: "nutrition"
+
+expected_deviations:
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "Ophthalmology referral for diabetic retinopathy screening was not placed. ADA guidelines recommend a comprehensive dilated eye exam at time of type 2 diabetes diagnosis and annually thereafter."
+    expected_step: "ophthalmology_referral"
+    expected_snomed: "303004"
+
+expected_compliance_score_min: 0.55
+expected_compliance_score_max: 0.78

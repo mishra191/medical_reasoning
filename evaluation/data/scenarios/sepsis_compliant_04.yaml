@@ -1,0 +1,92 @@
+scenario_id: "sepsis_compliant_04"
+scenario_name: "Sepsis - Compliant Borderline Timing"
+pathway: "sepsis"
+patient_id: "eval_patient_004"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T06:00:00"
+    metadata:
+      temperature: 38.5
+      heart_rate: 105
+      wbc: 14000
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets, just before antibiotics"
+    timestamp: "2025-01-15T06:55:00"
+    metadata:
+      sets: 2
+      sites: ["right_ac", "left_hand"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T06:56:00"
+    metadata:
+      result: 2.8
+      unit: "mmol/L"
+
+  - event_id: "e4"
+    event_type: "medication"
+    snomed_code: "401001"
+    description: "Broad-spectrum antibiotic - Piperacillin/Tazobactam 4.5g IV"
+    timestamp: "2025-01-15T06:58:00"
+    metadata:
+      drug_name: "piperacillin_tazobactam"
+      dose: "4.5g"
+      route: "IV"
+
+  - event_id: "e5"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T06:30:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2000
+      rate_ml_hr: 999
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T06:20:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment post-fluid bolus"
+    timestamp: "2025-01-15T07:30:00"
+    metadata:
+      map: 70
+      heart_rate: 94
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Repeat serum lactate within 6 hours"
+    timestamp: "2025-01-15T09:55:00"
+    metadata:
+      result: 1.8
+      unit: "mmol/L"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T07:00:00"
+    metadata:
+      suspected_source: "intra_abdominal"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.90
+expected_compliance_score_max: 1.0

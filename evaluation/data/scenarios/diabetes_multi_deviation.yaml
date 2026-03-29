@@ -1,0 +1,106 @@
+scenario_id: "diabetes_multi_deviation"
+scenario_name: "Diabetes - Multiple Deviations: Missing HbA1c, No Foot Exam, Delayed Metformin, No Referrals"
+pathway: "diabetes"
+patient_id: "eval_patient_032"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - symptomatic hyperglycemia"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "fatigue_blurred_vision_polyuria"
+      bmi: 35.2
+      age: 60
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose - only glucose test ordered"
+    timestamp: "2025-01-15T07:30:00"
+    metadata:
+      result: 225
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T07:35:00"
+    metadata:
+      creatinine: 1.1
+      egfr: 72
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed based on FBG alone"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      fasting_glucose: 225
+      note: "hba1c_not_ordered_no_baseline_severity_assessment"
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Brief counseling on diet - no formal DSME"
+    timestamp: "2025-01-15T14:30:00"
+    metadata:
+      topics: ["diet_general"]
+      note: "informal_counseling_only"
+
+  - event_id: "e6"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID - DELAYED, started 10 days after diagnosis"
+    timestamp: "2025-01-25T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+      delay_reason: "lost_to_follow_up_initially"
+      days_since_diagnosis: 10
+
+expected_deviations:
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "HbA1c was never ordered. Cannot determine baseline glycemic control or guide treatment intensity."
+    expected_step: "hba1c_measurement"
+    expected_snomed: "301009"
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "Comprehensive diabetic foot examination was not performed at diagnosis."
+    expected_step: "diabetic_foot_examination"
+    expected_snomed: "304003"
+
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "Metformin initiated 10 days after diagnosis, exceeding recommended 5-day window."
+    expected_step: "metformin_initiation"
+    expected_time_limit_days: 5
+    actual_delay_days: 10
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "Ophthalmology referral for diabetic retinopathy screening was not placed."
+    expected_step: "ophthalmology_referral"
+    expected_snomed: "303004"
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.3
+    severity_max: 0.6
+    description: "Lipid panel was not ordered at time of diabetes diagnosis for cardiovascular risk assessment."
+    expected_step: "lipid_panel"
+    expected_snomed: "301010"
+
+expected_compliance_score_min: 0.10
+expected_compliance_score_max: 0.30

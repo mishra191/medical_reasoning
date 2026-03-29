@@ -1,0 +1,100 @@
+scenario_id: "sepsis_delayed_abx_01"
+scenario_name: "Sepsis - Antibiotics Delayed 90 Minutes After Recognition"
+pathway: "sepsis"
+patient_id: "eval_patient_005"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition - SIRS criteria met"
+    timestamp: "2025-01-15T08:00:00"
+    metadata:
+      temperature: 39.0
+      heart_rate: 118
+      wbc: 16500
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets"
+    timestamp: "2025-01-15T08:12:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "right_ac"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T08:15:00"
+    metadata:
+      result: 3.2
+      unit: "mmol/L"
+
+  - event_id: "e4"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T08:20:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2100
+      rate_ml_hr: 999
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "401001"
+    description: "Broad-spectrum antibiotic - Piperacillin/Tazobactam 4.5g IV - DELAYED"
+    timestamp: "2025-01-15T09:30:00"
+    metadata:
+      drug_name: "piperacillin_tazobactam"
+      dose: "4.5g"
+      route: "IV"
+      delay_reason: "pharmacy_delay"
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T08:25:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment post-fluid bolus"
+    timestamp: "2025-01-15T09:20:00"
+    metadata:
+      map: 66
+      heart_rate: 108
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Repeat serum lactate within 6 hours"
+    timestamp: "2025-01-15T11:50:00"
+    metadata:
+      result: 2.0
+      unit: "mmol/L"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      suspected_source: "urinary_tract"
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "Antibiotics administered 90 minutes after sepsis recognition, exceeding 60-minute SEP-1 target"
+    expected_step: "antibiotic_administration"
+    expected_time_limit_minutes: 60
+    actual_delay_minutes: 90
+
+expected_compliance_score_min: 0.55
+expected_compliance_score_max: 0.75

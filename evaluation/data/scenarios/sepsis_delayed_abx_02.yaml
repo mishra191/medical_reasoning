@@ -1,0 +1,111 @@
+scenario_id: "sepsis_delayed_abx_02"
+scenario_name: "Sepsis - Antibiotics Delayed 120 Minutes After Recognition"
+pathway: "sepsis"
+patient_id: "eval_patient_006"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T12:00:00"
+    metadata:
+      temperature: 38.8
+      heart_rate: 110
+      respiratory_rate: 24
+      wbc: 17200
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets"
+    timestamp: "2025-01-15T12:10:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "right_ac"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T12:12:00"
+    metadata:
+      result: 4.5
+      unit: "mmol/L"
+
+  - event_id: "e4"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T12:18:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2300
+      rate_ml_hr: 999
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "401005"
+    description: "Broad-spectrum antibiotic - Ceftriaxone 2g IV - SEVERELY DELAYED"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      drug_name: "ceftriaxone"
+      dose: "2g"
+      route: "IV"
+      delay_reason: "diagnostic_uncertainty_and_pharmacy_delay"
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T12:20:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment"
+    timestamp: "2025-01-15T13:20:00"
+    metadata:
+      map: 60
+      heart_rate: 116
+
+  - event_id: "e8"
+    event_type: "medication"
+    snomed_code: "402001"
+    description: "Vasopressor - Norepinephrine started due to persistent hypotension"
+    timestamp: "2025-01-15T13:30:00"
+    metadata:
+      drug_name: "norepinephrine"
+      dose: "0.05mcg/kg/min"
+      route: "IV_infusion"
+
+  - event_id: "e9"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Repeat serum lactate"
+    timestamp: "2025-01-15T15:50:00"
+    metadata:
+      result: 3.0
+      unit: "mmol/L"
+
+  - event_id: "e10"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T13:00:00"
+    metadata:
+      suspected_source: "pneumonia"
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.7
+    severity_max: 1.0
+    description: "Antibiotics administered 120 minutes after sepsis recognition, severely exceeding 60-minute SEP-1 target"
+    expected_step: "antibiotic_administration"
+    expected_time_limit_minutes: 60
+    actual_delay_minutes: 120
+
+expected_compliance_score_min: 0.35
+expected_compliance_score_max: 0.60

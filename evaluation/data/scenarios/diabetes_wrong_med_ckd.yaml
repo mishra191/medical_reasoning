@@ -1,0 +1,119 @@
+scenario_id: "diabetes_wrong_med_ckd"
+scenario_name: "Diabetes - Metformin Given to CKD Patient (Contraindicated)"
+pathway: "diabetes"
+patient_id: "eval_patient_030"
+patient_conditions:
+  - "ChronicKidneyDisease"
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment - known CKD stage 4 patient with new diabetes symptoms"
+    timestamp: "2025-01-15T09:00:00"
+    metadata:
+      chief_complaint: "polyuria_polydipsia_fatigue"
+      bmi: 29.0
+      known_conditions: ["CKD_stage_4"]
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T07:00:00"
+    metadata:
+      result: 210
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T07:05:00"
+    metadata:
+      result: 8.8
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel - shows severely reduced renal function"
+    timestamp: "2025-01-15T07:10:00"
+    metadata:
+      creatinine: 3.2
+      egfr: 22
+      bun: 48
+      potassium: 5.1
+      unit_egfr: "mL/min/1.73m2"
+
+  - event_id: "e5"
+    event_type: "condition"
+    snomed_code: "203003"
+    description: "Type 2 Diabetes Mellitus diagnosed in patient with CKD stage 4"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 8.8
+      comorbidity: "CKD_stage_4_eGFR_22"
+
+  - event_id: "e6"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID - CONTRAINDICATED with eGFR < 30"
+    timestamp: "2025-01-16T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+      contraindication: "eGFR_below_30_lactic_acidosis_risk"
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Diabetic foot examination"
+    timestamp: "2025-01-15T09:30:00"
+    metadata:
+      monofilament_test: "decreased_sensation_bilateral"
+      pedal_pulses: "diminished"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["renal_diet", "blood_glucose_monitoring"]
+
+  - event_id: "e9"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral"
+    timestamp: "2025-01-16T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+
+  - event_id: "e10"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T07:10:00"
+    metadata:
+      total_cholesterol: 250
+      ldl: 155
+      hdl: 35
+      triglycerides: 280
+
+expected_deviations:
+  - deviation_type: "CONTRAINDICATED_ACTION"
+    severity_min: 0.8
+    severity_max: 1.0
+    description: "Metformin prescribed to patient with CKD stage 4 (eGFR 22 mL/min/1.73m2). Metformin is contraindicated when eGFR < 30 due to risk of lactic acidosis. Should use renal-safe alternatives such as insulin, DPP-4 inhibitors (dose-adjusted), or GLP-1 receptor agonists."
+    contraindicated_medication: "metformin"
+    patient_condition: "ChronicKidneyDisease"
+    egfr: 22
+    threshold_egfr: 30
+    recommended_alternative: "insulin_or_dpp4_inhibitor_or_glp1_agonist"
+
+expected_compliance_score_min: 0.20
+expected_compliance_score_max: 0.45

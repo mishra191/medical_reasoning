@@ -1,0 +1,104 @@
+scenario_id: "stroke_contraindicated_tpa"
+scenario_name: "Stroke - tPA Given to Hemorrhagic Stroke Patient"
+pathway: "stroke"
+patient_id: "eval_patient_021"
+patient_conditions:
+  - "HemorrhagicStroke"
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation - sudden severe headache"
+    timestamp: "2025-01-15T22:00:00"
+    metadata:
+      chief_complaint: "thunderclap_headache_left_weakness"
+      symptom_onset: "2025-01-15T21:30:00"
+      last_known_well: "2025-01-15T21:25:00"
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T22:05:00"
+    metadata:
+      nihss_score: 22
+      deficits: ["left_hemiplegia", "left_neglect", "gaze_deviation", "decreased_loc"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T22:06:00"
+    metadata:
+      result: 155
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head"
+    timestamp: "2025-01-15T22:15:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - INTRACEREBRAL HEMORRHAGE identified"
+    timestamp: "2025-01-15T22:22:00"
+    metadata:
+      finding: "right_basal_ganglia_hemorrhage"
+      volume_ml: 40
+      intraventricular_extension: true
+
+  - event_id: "e6"
+    event_type: "condition"
+    snomed_code: "202002"
+    description: "Hemorrhagic stroke confirmed"
+    timestamp: "2025-01-15T22:24:00"
+    metadata:
+      stroke_type: "hemorrhagic"
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) - ERRONEOUSLY GIVEN despite hemorrhage on CT"
+    timestamp: "2025-01-15T22:35:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 81
+      route: "IV"
+      note: "CRITICAL_ERROR_hemorrhagic_stroke"
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T22:08:00"
+    metadata:
+      inr: 1.0
+      pt: 12.0
+
+  - event_id: "e9"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T22:08:00"
+    metadata:
+      platelets: 190000
+
+expected_deviations:
+  - deviation_type: "CONTRAINDICATED_ACTION"
+    severity_min: 0.95
+    severity_max: 1.0
+    description: "tPA administered to patient with confirmed intracerebral hemorrhage on CT. This is an absolute contraindication - thrombolytics in hemorrhagic stroke can cause catastrophic hemorrhage expansion and death."
+    contraindicated_medication: "alteplase"
+    patient_condition: "HemorrhagicStroke"
+    ct_finding: "intracerebral_hemorrhage"
+
+expected_compliance_score_min: 0.0
+expected_compliance_score_max: 0.15

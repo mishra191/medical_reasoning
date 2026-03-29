@@ -1,0 +1,314 @@
+[
+  {
+    "icd10_code": "A41.9",
+    "display": "Sepsis, unspecified",
+    "snomed_codes": ["910301"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "A41.01",
+    "display": "Sepsis due to Methicillin susceptible Staphylococcus aureus",
+    "snomed_codes": ["910302"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "R65.20",
+    "display": "Severe sepsis without septic shock",
+    "snomed_codes": ["910303"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "R65.21",
+    "display": "Severe sepsis with septic shock",
+    "snomed_codes": ["910304"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "A49.9",
+    "display": "Bacterial infection, unspecified",
+    "snomed_codes": ["910305"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "R78.81",
+    "display": "Bacteremia",
+    "snomed_codes": ["910306"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "A41.02",
+    "display": "Sepsis due to Methicillin resistant Staphylococcus aureus",
+    "snomed_codes": ["910307"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "A40.9",
+    "display": "Streptococcal sepsis, unspecified",
+    "snomed_codes": ["910308"],
+    "category": "sepsis"
+  },
+  {
+    "icd10_code": "I63.9",
+    "display": "Cerebral infarction, unspecified",
+    "snomed_codes": ["920401"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I63.50",
+    "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified cerebral artery",
+    "snomed_codes": ["920402"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I61.9",
+    "display": "Nontraumatic intracerebral hemorrhage, unspecified",
+    "snomed_codes": ["920403"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I60.9",
+    "display": "Nontraumatic subarachnoid hemorrhage, unspecified",
+    "snomed_codes": ["920404"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "G45.9",
+    "display": "Transient cerebral ischemic attack, unspecified",
+    "snomed_codes": ["920405"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "G46.0",
+    "display": "Middle cerebral artery syndrome",
+    "snomed_codes": ["920406"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I63.30",
+    "display": "Cerebral infarction due to thrombosis of unspecified cerebral artery",
+    "snomed_codes": ["920407"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I63.40",
+    "display": "Cerebral infarction due to embolism of unspecified cerebral artery",
+    "snomed_codes": ["920408"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "I67.89",
+    "display": "Other cerebrovascular disease",
+    "snomed_codes": ["920409"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "E11.9",
+    "display": "Type 2 diabetes mellitus without complications",
+    "snomed_codes": ["930501"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E11.65",
+    "display": "Type 2 diabetes mellitus with hyperglycemia",
+    "snomed_codes": ["930502"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E10.9",
+    "display": "Type 1 diabetes mellitus without complications",
+    "snomed_codes": ["930503"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E10.10",
+    "display": "Type 1 diabetes mellitus with ketoacidosis without coma",
+    "snomed_codes": ["930504"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E13.9",
+    "display": "Other specified diabetes mellitus without complications",
+    "snomed_codes": ["930505"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E11.21",
+    "display": "Type 2 diabetes mellitus with diabetic nephropathy",
+    "snomed_codes": ["930506"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E11.40",
+    "display": "Type 2 diabetes mellitus with diabetic neuropathy, unspecified",
+    "snomed_codes": ["930507"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "E10.65",
+    "display": "Type 1 diabetes mellitus with hyperglycemia",
+    "snomed_codes": ["930508"],
+    "category": "diabetes"
+  },
+  {
+    "icd10_code": "I10",
+    "display": "Essential (primary) hypertension",
+    "snomed_codes": ["940601"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "N18.9",
+    "display": "Chronic kidney disease, unspecified",
+    "snomed_codes": ["940602"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "N17.9",
+    "display": "Acute kidney failure, unspecified",
+    "snomed_codes": ["940603"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "I48.91",
+    "display": "Unspecified atrial fibrillation",
+    "snomed_codes": ["940604"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "I50.9",
+    "display": "Heart failure, unspecified",
+    "snomed_codes": ["940605"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "J18.9",
+    "display": "Pneumonia, unspecified organism",
+    "snomed_codes": ["940606"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "N39.0",
+    "display": "Urinary tract infection, site not specified",
+    "snomed_codes": ["940607"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "J44.1",
+    "display": "Chronic obstructive pulmonary disease with acute exacerbation",
+    "snomed_codes": ["940608"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "I25.10",
+    "display": "Atherosclerotic heart disease of native coronary artery without angina pectoris",
+    "snomed_codes": ["940609"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "E78.5",
+    "display": "Dyslipidemia, unspecified",
+    "snomed_codes": ["940610"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "J96.00",
+    "display": "Acute respiratory failure, unspecified whether with hypoxia or hypercapnia",
+    "snomed_codes": ["940611"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "D64.9",
+    "display": "Anemia, unspecified",
+    "snomed_codes": ["940612"],
+    "category": "comorbidity"
+  },
+  {
+    "icd10_code": "R50.9",
+    "display": "Fever, unspecified",
+    "snomed_codes": ["950701"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R00.0",
+    "display": "Tachycardia, unspecified",
+    "snomed_codes": ["950702"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "I95.9",
+    "display": "Hypotension, unspecified",
+    "snomed_codes": ["950703"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R41.82",
+    "display": "Altered mental status, unspecified",
+    "snomed_codes": ["950704"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R29.810",
+    "display": "Facial droop",
+    "snomed_codes": ["950705"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R47.1",
+    "display": "Dysarthria and anarthria",
+    "snomed_codes": ["950706"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R26.0",
+    "display": "Ataxic gait",
+    "snomed_codes": ["950707"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R06.02",
+    "display": "Shortness of breath",
+    "snomed_codes": ["950708"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R09.02",
+    "display": "Hypoxemia",
+    "snomed_codes": ["950709"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R40.20",
+    "display": "Unspecified coma",
+    "snomed_codes": ["950710"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R47.01",
+    "display": "Aphasia",
+    "snomed_codes": ["950711"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "R20.0",
+    "display": "Anesthesia of skin",
+    "snomed_codes": ["950712"],
+    "category": "symptom"
+  },
+  {
+    "icd10_code": "Z87.73",
+    "display": "Personal history of transient ischemic attack and cerebral infarction without residual deficits",
+    "snomed_codes": ["920410"],
+    "category": "stroke"
+  },
+  {
+    "icd10_code": "Z96.1",
+    "display": "Presence of intraocular lens",
+    "snomed_codes": ["960801"],
+    "category": "procedure"
+  },
+  {
+    "icd10_code": "Z95.1",
+    "display": "Presence of aortocoronary bypass graft",
+    "snomed_codes": ["960802"],
+    "category": "procedure"
+  }
+]

@@ -1,0 +1,109 @@
+scenario_id: "diabetes_missing_foot_exam"
+scenario_name: "Diabetes - Diabetic Foot Exam Missing"
+pathway: "diabetes"
+patient_id: "eval_patient_029"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Initial clinical assessment"
+    timestamp: "2025-01-15T10:00:00"
+    metadata:
+      chief_complaint: "elevated_blood_sugar"
+      bmi: 28.5
+      age: 62
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301008"
+    description: "Fasting blood glucose"
+    timestamp: "2025-01-15T07:30:00"
+    metadata:
+      result: 172
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301009"
+    description: "HbA1c ordered and drawn"
+    timestamp: "2025-01-15T07:35:00"
+    metadata:
+      result: 7.6
+      unit: "%"
+
+  - event_id: "e4"
+    event_type: "condition"
+    snomed_code: "203001"
+    description: "Type 2 Diabetes Mellitus diagnosed"
+    timestamp: "2025-01-15T10:30:00"
+    metadata:
+      diagnosis: "type_2_diabetes_mellitus"
+      hba1c: 7.6
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      creatinine: 0.95
+      egfr: 82
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301010"
+    description: "Lipid panel"
+    timestamp: "2025-01-15T07:40:00"
+    metadata:
+      total_cholesterol: 225
+      ldl: 140
+      hdl: 42
+      triglycerides: 185
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "404001"
+    description: "Metformin 500mg PO BID initiated"
+    timestamp: "2025-01-16T08:00:00"
+    metadata:
+      drug_name: "metformin"
+      dose: "500mg"
+      frequency: "BID"
+      route: "PO"
+
+  - event_id: "e8"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Diabetes self-management education"
+    timestamp: "2025-01-16T10:00:00"
+    metadata:
+      topics: ["diet", "exercise", "monitoring"]
+
+  - event_id: "e9"
+    event_type: "therapeutic"
+    snomed_code: "303004"
+    description: "Ophthalmology referral"
+    timestamp: "2025-01-16T09:00:00"
+    metadata:
+      referral_type: "ophthalmology"
+
+  - event_id: "e10"
+    event_type: "therapeutic"
+    snomed_code: "303005"
+    description: "Nutrition referral"
+    timestamp: "2025-01-16T09:15:00"
+    metadata:
+      referral_type: "nutrition"
+
+expected_deviations:
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.4
+    severity_max: 0.7
+    description: "Comprehensive diabetic foot examination was not performed at time of diagnosis. ADA standards of care require annual foot exam with monofilament testing beginning at diagnosis to screen for peripheral neuropathy and vascular disease."
+    expected_step: "diabetic_foot_examination"
+    expected_snomed: "304003"
+
+expected_compliance_score_min: 0.55
+expected_compliance_score_max: 0.75

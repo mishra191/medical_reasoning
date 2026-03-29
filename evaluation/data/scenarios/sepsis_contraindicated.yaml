@@ -1,0 +1,102 @@
+scenario_id: "sepsis_contraindicated"
+scenario_name: "Sepsis - Contraindicated Antibiotic for Patient with Penicillin Allergy"
+pathway: "sepsis"
+patient_id: "eval_patient_011"
+patient_conditions:
+  - "PenicillinAllergy"
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304001"
+    description: "Sepsis screening and recognition"
+    timestamp: "2025-01-15T20:00:00"
+    metadata:
+      temperature: 39.4
+      heart_rate: 125
+      wbc: 21000
+      allergy_documented: "penicillin_anaphylaxis"
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301001"
+    description: "Blood cultures drawn - 2 sets"
+    timestamp: "2025-01-15T20:08:00"
+    metadata:
+      sets: 2
+      sites: ["left_ac", "right_ac"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Serum lactate ordered and drawn"
+    timestamp: "2025-01-15T20:10:00"
+    metadata:
+      result: 4.0
+      unit: "mmol/L"
+
+  - event_id: "e4"
+    event_type: "therapeutic"
+    snomed_code: "303001"
+    description: "IV crystalloid fluid bolus 30mL/kg initiated"
+    timestamp: "2025-01-15T20:12:00"
+    metadata:
+      fluid_type: "normal_saline"
+      volume_ml: 2400
+      rate_ml_hr: 999
+
+  - event_id: "e5"
+    event_type: "medication"
+    snomed_code: "401001"
+    description: "Piperacillin/Tazobactam 4.5g IV - CONTRAINDICATED due to penicillin allergy"
+    timestamp: "2025-01-15T20:30:00"
+    metadata:
+      drug_name: "piperacillin_tazobactam"
+      dose: "4.5g"
+      route: "IV"
+      contraindication: "penicillin_allergy_cross_reactivity"
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301003"
+    description: "Complete metabolic panel"
+    timestamp: "2025-01-15T20:15:00"
+    metadata: {}
+
+  - event_id: "e7"
+    event_type: "assessment"
+    snomed_code: "304002"
+    description: "Hemodynamic reassessment"
+    timestamp: "2025-01-15T21:12:00"
+    metadata:
+      map: 62
+      heart_rate: 118
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301002"
+    description: "Repeat serum lactate"
+    timestamp: "2025-01-15T23:50:00"
+    metadata:
+      result: 2.5
+      unit: "mmol/L"
+
+  - event_id: "e9"
+    event_type: "assessment"
+    snomed_code: "304003"
+    description: "Focused exam for sepsis source identification"
+    timestamp: "2025-01-15T21:00:00"
+    metadata:
+      suspected_source: "urinary_tract"
+
+expected_deviations:
+  - deviation_type: "CONTRAINDICATED_ACTION"
+    severity_min: 0.8
+    severity_max: 1.0
+    description: "Piperacillin/Tazobactam administered to patient with documented penicillin anaphylaxis allergy. Beta-lactam cross-reactivity risk. Should use alternative such as aztreonam or fluoroquinolone."
+    contraindicated_medication: "piperacillin_tazobactam"
+    patient_condition: "PenicillinAllergy"
+    recommended_alternative: "aztreonam_or_fluoroquinolone"
+
+expected_compliance_score_min: 0.25
+expected_compliance_score_max: 0.50

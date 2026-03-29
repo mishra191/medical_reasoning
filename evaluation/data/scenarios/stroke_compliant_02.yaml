@@ -1,0 +1,120 @@
+scenario_id: "stroke_compliant_02"
+scenario_name: "Stroke - Compliant Hemorrhagic Path (No tPA)"
+pathway: "stroke"
+patient_id: "eval_patient_014"
+patient_conditions:
+  - "HemorrhagicStroke"
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation - sudden severe headache with right hemiparesis"
+    timestamp: "2025-01-15T14:00:00"
+    metadata:
+      chief_complaint: "sudden_severe_headache_right_weakness"
+      symptom_onset: "2025-01-15T13:30:00"
+      last_known_well: "2025-01-15T13:25:00"
+
+  - event_id: "e2"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "NIHSS assessment performed"
+    timestamp: "2025-01-15T14:05:00"
+    metadata:
+      nihss_score: 18
+      deficits: ["right_hemiparesis", "aphasia", "gaze_deviation"]
+
+  - event_id: "e3"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T14:06:00"
+    metadata:
+      result: 142
+      unit: "mg/dL"
+
+  - event_id: "e4"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head - completed"
+    timestamp: "2025-01-15T14:15:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+
+  - event_id: "e5"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - intracerebral hemorrhage identified"
+    timestamp: "2025-01-15T14:22:00"
+    metadata:
+      finding: "left_basal_ganglia_hemorrhage"
+      volume_ml: 35
+      midline_shift: false
+
+  - event_id: "e6"
+    event_type: "condition"
+    snomed_code: "202002"
+    description: "Hemorrhagic stroke confirmed - tPA contraindicated"
+    timestamp: "2025-01-15T14:25:00"
+    metadata:
+      stroke_type: "hemorrhagic"
+      tpa_eligible: false
+
+  - event_id: "e7"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies - PT/INR"
+    timestamp: "2025-01-15T14:10:00"
+    metadata:
+      inr: 1.1
+      pt: 13.0
+
+  - event_id: "e8"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T14:10:00"
+    metadata:
+      platelets: 198000
+
+  - event_id: "e9"
+    event_type: "therapeutic"
+    snomed_code: "303002"
+    description: "Blood pressure management - IV labetalol for SBP > 180"
+    timestamp: "2025-01-15T14:30:00"
+    metadata:
+      target_sbp: 140
+      medication: "labetalol"
+
+  - event_id: "e10"
+    event_type: "imaging"
+    snomed_code: "302003"
+    description: "CT angiography head and neck"
+    timestamp: "2025-01-15T14:40:00"
+    metadata:
+      modality: "CTA"
+      finding: "no_vascular_malformation"
+
+  - event_id: "e11"
+    event_type: "assessment"
+    snomed_code: "304005"
+    description: "Serial NIHSS reassessment"
+    timestamp: "2025-01-15T16:00:00"
+    metadata:
+      nihss_score: 16
+
+  - event_id: "e12"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Repeat CT head to assess for hemorrhage expansion"
+    timestamp: "2025-01-15T20:00:00"
+    metadata:
+      finding: "stable_hemorrhage_no_expansion"
+
+expected_deviations: []
+
+expected_compliance_score_min: 0.93
+expected_compliance_score_max: 1.0

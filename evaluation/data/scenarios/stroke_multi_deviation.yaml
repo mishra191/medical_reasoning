@@ -1,0 +1,109 @@
+scenario_id: "stroke_multi_deviation"
+scenario_name: "Stroke - Multiple Deviations: Delayed CT, Missing NIHSS, Late tPA"
+pathway: "stroke"
+patient_id: "eval_patient_022"
+patient_conditions: []
+
+events:
+  - event_id: "e1"
+    event_type: "assessment"
+    snomed_code: "304004"
+    description: "ED arrival and stroke code activation"
+    timestamp: "2025-01-15T15:00:00"
+    metadata:
+      chief_complaint: "acute_left_sided_weakness_facial_droop"
+      symptom_onset: "2025-01-15T14:20:00"
+      last_known_well: "2025-01-15T14:15:00"
+
+  - event_id: "e2"
+    event_type: "lab_procedure"
+    snomed_code: "301006"
+    description: "Point-of-care glucose check"
+    timestamp: "2025-01-15T15:08:00"
+    metadata:
+      result: 110
+      unit: "mg/dL"
+
+  - event_id: "e3"
+    event_type: "imaging"
+    snomed_code: "302001"
+    description: "Non-contrast CT head - DELAYED, scanner issues"
+    timestamp: "2025-01-15T15:40:00"
+    metadata:
+      modality: "CT"
+      region: "head"
+      contrast: false
+      delay_reason: "scanner_malfunction_then_relocation"
+
+  - event_id: "e4"
+    event_type: "assessment"
+    snomed_code: "304006"
+    description: "CT interpretation - no hemorrhage"
+    timestamp: "2025-01-15T15:50:00"
+    metadata:
+      finding: "no_acute_hemorrhage"
+      early_ischemic_changes: false
+
+  - event_id: "e5"
+    event_type: "lab_procedure"
+    snomed_code: "301007"
+    description: "Coagulation studies"
+    timestamp: "2025-01-15T15:12:00"
+    metadata:
+      inr: 1.0
+      pt: 11.5
+
+  - event_id: "e6"
+    event_type: "lab_procedure"
+    snomed_code: "301004"
+    description: "Complete blood count"
+    timestamp: "2025-01-15T15:12:00"
+    metadata:
+      platelets: 250000
+
+  - event_id: "e7"
+    event_type: "medication"
+    snomed_code: "403001"
+    description: "IV Alteplase (tPA) - significantly delayed, 80 minutes from door"
+    timestamp: "2025-01-15T16:20:00"
+    metadata:
+      drug_name: "alteplase"
+      dose: "0.9mg/kg"
+      total_dose_mg: 72
+      route: "IV"
+      door_to_needle_minutes: 80
+
+  - event_id: "e8"
+    event_type: "imaging"
+    snomed_code: "302002"
+    description: "Follow-up CT head at 24 hours"
+    timestamp: "2025-01-16T16:20:00"
+    metadata:
+      finding: "right_mca_infarct_no_hemorrhage"
+
+expected_deviations:
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "CT head scan performed 40 minutes after ED arrival, exceeding the 25-minute door-to-CT target"
+    expected_step: "ct_head_scan"
+    expected_time_limit_minutes: 25
+    actual_delay_minutes: 40
+
+  - deviation_type: "MISSING_STEP"
+    severity_min: 0.5
+    severity_max: 0.8
+    description: "NIHSS assessment was never performed - required for stroke severity quantification and treatment decisions"
+    expected_step: "nihss_assessment"
+    expected_snomed: "304005"
+
+  - deviation_type: "DELAYED_STEP"
+    severity_min: 0.6
+    severity_max: 0.9
+    description: "tPA administered 80 minutes after ED arrival, exceeding 60-minute door-to-needle target by 20 minutes"
+    expected_step: "tpa_administration"
+    expected_time_limit_minutes: 60
+    actual_delay_minutes: 80
+
+expected_compliance_score_min: 0.15
+expected_compliance_score_max: 0.40
