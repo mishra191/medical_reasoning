@@ -1,0 +1,19 @@
+History of Present Illness:
+Patient is a 65-year-old male presenting to the emergency department with fever, chills, and altered mental status for the past 12 hours. Temperature 39.2C on arrival. Patient has a history of diabetes and chronic kidney disease.
+
+Vital Signs:
+BP 85/50, HR 112, RR 24, Temp 39.2C, SpO2 94% on room air
+
+Labs:
+WBC 18.5, Lactate 4.2 mmol/L, Creatinine 2.8, Blood cultures drawn x2
+
+Medications:
+Vancomycin 1g IV started at 08:45
+Piperacillin-tazobactam 4.5g IV started at 08:50
+Normal saline 30 mL/kg IV bolus initiated at 08:30
+
+Assessment:
+Sepsis, likely urinary source. Meeting SEP-1 criteria.
+
+Plan:
+Continue antibiotics, repeat lactate in 6 hours, monitor urine output, ICU admission for vasopressor support if MAP remains below 65.

@@ -14,6 +14,18 @@ class AgentRole(str, Enum):
     EHR_INGESTION = "ehr_ingestion"
     DEVIATION_DETECTION = "deviation_detection"
     EXPLANATION = "explanation"
+    # Phase 2: Ingestion pipeline agents
+    SECTION_PARSER = "section_parser"
+    CLINICAL_NER = "clinical_ner"
+    NEGATION_DETECTION = "negation_detection"
+    TEMPORAL_EXTRACTION = "temporal_extraction"
+    CODE_MAPPING = "code_mapping"
+    EVENT_ASSEMBLY = "event_assembly"
+    # Phase 3: Guideline pipeline agents
+    GUIDELINE_COLLECTION = "guideline_collection"
+    GUIDELINE_CLEANING = "guideline_cleaning"
+    PATHWAY_CREATION = "pathway_creation"
+    PATHWAY_VALIDATION = "pathway_validation"
 
 
 @dataclass

@@ -49,7 +49,14 @@ class DeviationDetector:
         self.contraindication_checker = ContraindicationChecker()
         self.scorer = DeviationScorer()
         self.causal_analyzer = CausalAnalyzer()
-        self.rule_engine = rule_engine or ForwardChainingEngine()
+
+        # Auto-load all 48 clinical rules into the rule engine
+        if rule_engine is None:
+            rule_engine = ForwardChainingEngine()
+            from reasoning.rules.clinical_rules import get_all_rules
+            for rule in get_all_rules():
+                rule_engine.add_rule(rule)
+        self.rule_engine = rule_engine
 
     def detect(
         self,
@@ -70,16 +77,20 @@ class DeviationDetector:
         deviations: list[Deviation] = []
 
         # Step 1: Graph alignment
-        # able to match and unmatch events in both graph
+        # able to match and unmatch events in both graph from
+        # snomed code and description
         alignment = self.graph_aligner.align(pathway, journey)
 
         # Step 2: Detect missing steps
-        # compare this with mandatory events
+        # compare the missing step with the unmatched events
         missing = self._detect_missing_steps(pathway, alignment)
+
         deviations.extend(missing)
 
         # Step 3: Detect extra steps
+        # actionable extra steps
         extra = self._detect_extra_steps(alignment)
+
         deviations.extend(extra)
 
         # Step 4: Temporal constraint checking
@@ -87,9 +98,19 @@ class DeviationDetector:
         deviations.extend(temporal)
 
         # Step 5: Ontological constraint checking (contraindications)
-        if patient_conditions:
+        # Auto-extract conditions from diagnosis events in the journey
+
+        all_conditions = list(patient_conditions) if patient_conditions else []
+
+        # extract all conditions from event type
+        auto_conditions = self._extract_conditions_from_journey(journey)
+        for c in auto_conditions:
+            if c not in all_conditions:
+                all_conditions.append(c)
+
+        if all_conditions:
             contraindicated = self._check_contraindications(
-                journey, patient_conditions
+                journey, all_conditions
             )
             deviations.extend(contraindicated)
 
@@ -112,6 +133,21 @@ class DeviationDetector:
         # Build report
         compliance_score = self.scorer.compute_overall_compliance(deviations)
 
+        # Extract rule firing telemetry for visibility
+        rule_firings_meta = []
+        for f in getattr(self, "_last_firings", []):
+            rule_firings_meta.append({
+                "rule_name": f.rule_name,
+                "matched_facts": [
+                    {"type": mf.fact_type, "attributes": dict(mf.attributes)}
+                    for mf in f.matched_facts
+                ],
+                "produced_facts": [
+                    {"type": pf.fact_type, "attributes": dict(pf.attributes)}
+                    for pf in f.produced_facts
+                ],
+            })
+
         return DeviationReport(
             patient_id=journey.patient_id,
             pathway_id=pathway.pathway_id,
@@ -124,8 +160,81 @@ class DeviationDetector:
                 "total_pathway_events": pathway.node_count(),
                 "total_journey_events": journey.node_count(),
                 "matched_events": len(alignment.matches),
+                "rules_loaded": self.rule_engine.rule_count,
+                "rules_fired": len(rule_firings_meta),
+                "rule_firings": rule_firings_meta,
             },
         )
+
+    @staticmethod
+    def _extract_conditions_from_journey(journey) -> list[str]:
+        """Auto-extract patient conditions from diagnosis events in the journey.
+
+        Looks at DIAGNOSIS events and maps their descriptions/ICD codes
+        to known condition names used by the contraindication rules.
+        """
+        from knowledge_graph.graph_models import ClinicalEventType
+        from ontology.contraindications import CONTRAINDICATION_RULES
+
+        # Known condition names from the contraindication rules
+        known_conditions = set()
+        for rule in CONTRAINDICATION_RULES:
+            known_conditions.add(rule.condition)
+
+        # Map common terms to ontology condition names
+        term_to_condition = {
+            "sepsis": "Sepsis", "septic shock": "SepticShock",
+            "severe sepsis": "SevereSepsis",
+            "stroke": "Stroke", "ischemic stroke": "IschemicStroke",
+            "hemorrhagic stroke": "HemorrhagicStroke",
+            "diabetes": "Diabetes", "type 2 diabetes": "Type2Diabetes",
+            "type 1 diabetes": "Type1Diabetes",
+            "ckd": "ChronicKidneyDisease", "chronic kidney disease": "ChronicKidneyDisease",
+            "kidney disease": "ChronicKidneyDisease", "renal failure": "AcuteKidneyFailure",
+            "acute kidney": "AcuteKidneyFailure",
+            "bleeding": "ActiveBleeding", "hemorrhage": "ActiveBleeding",
+            "ketoacidosis": "DiabeticKetoacidosis", "dka": "DiabeticKetoacidosis",
+            "hepatic": "HepaticImpairment", "liver failure": "HepaticImpairment",
+            "hit": "HeparinInducedThrombocytopenia",
+            "heparin-induced thrombocytopenia": "HeparinInducedThrombocytopenia",
+        }
+
+        conditions = []
+        diagnosis_events = []
+
+        for event in journey.get_events():
+            if event.event_type == ClinicalEventType.DIAGNOSIS:
+                diagnosis_events.append(event)
+
+        for event in diagnosis_events:
+            desc_lower = event.description.lower()
+
+            # Check against known term mappings
+            for term, condition_name in term_to_condition.items():
+
+                # if the keyword matches in the description
+
+                # map the synonym of the key word with the condition
+
+                if term in desc_lower:
+                    if condition_name not in conditions:
+                        conditions.append(condition_name)
+
+            # Check ICD codes
+            if event.icd10_code:
+                icd = event.icd10_code.upper()
+                # Map common ICD prefixes
+                icd_map = {
+                    "A41": "Sepsis", "R652": "Sepsis",
+                    "I63": "IschemicStroke", "I61": "HemorrhagicStroke",
+                    "E11": "Type2Diabetes", "E10": "Type1Diabetes",
+                    "N18": "ChronicKidneyDisease", "N17": "AcuteKidneyFailure",
+                }
+                for prefix, cond in icd_map.items():
+                    if icd.startswith(prefix) and cond not in conditions:
+                        conditions.append(cond)
+        # add all the conditions
+        return conditions
 
     def _detect_missing_steps(
         self,
@@ -136,6 +245,8 @@ class DeviationDetector:
         deviations = []
         mandatory_events = pathway.get_mandatory_events()
         mandatory_ids = {e.event_id for e in mandatory_events}
+
+        # if the pathway which missed was from unmatched pathway events.
 
         for p_event in alignment.unmatched_pathway_events:
             is_mandatory = p_event.event_id in mandatory_ids
@@ -152,15 +263,71 @@ class DeviationDetector:
 
         return deviations
 
+    # Only these event types are actionable clinical steps worth comparing
+    # against the pathway. Everything else is context/findings.
+    _ACTIONABLE_TYPES = {
+        "medication_administration", "medication_order",
+        "lab_order",
+        "procedure", "imaging",
+    }
+
+    # Source sections that are history/context — events from these sections
+    # should never be flagged as extra steps
+    _HISTORY_SECTIONS = {
+        "history", "social_history", "family_history", "allergies",
+        "review_of_systems", "physical_exam", "unknown",
+    }
+
+    # Keywords in event descriptions that indicate context, not current actions
+    _CONTEXT_KEYWORDS = {
+        "history of", "denies", "no evidence", "ruled out", "negative for",
+        "previous", "prior", "family history", "social history",
+        "past medical", "past surgical", "used to", "years ago",
+        "examination", "general physical", "oriented", "alert",
+        "no acute distress", "well nourished", "normal bowel",
+        "atraumatic", "normocephalic", "supple", "nontender",
+        "confused", "somnolent", "problems with", "complains of",
+        "weakness", "numbness", "pain", "tenderness",
+        "placement of", "placed", "unit", "facility",
+    }
+
     def _detect_extra_steps(
         self, alignment: AlignmentResult
     ) -> list[Deviation]:
-        """Detect extra steps (journey events not in pathway)."""
+        """Detect extra steps (journey events not in pathway).
+
+        Only flags actionable clinical events (procedures, medications, labs)
+        as extra steps. Skips diagnoses, symptoms, vitals, physical exam
+        findings, and history items — those are context, not pathway deviations.
+        """
         deviations = []
+        seen_descriptions: set[str] = set()
+
         for j_event in alignment.unmatched_journey_events:
-            # Skip triage/encounter events - these are infrastructure
-            if j_event.event_type.value in ("triage",):
+            # Only flag actionable event types
+            if j_event.event_type.value not in self._ACTIONABLE_TYPES:
                 continue
+
+            # Skip events from history/context sections
+            source_section = j_event.metadata.get("source_section", "")
+            if source_section in self._HISTORY_SECTIONS:
+                continue
+
+            # Skip context/history items based on keywords
+            desc_lower = j_event.description.lower()
+            if any(kw in desc_lower for kw in self._CONTEXT_KEYWORDS):
+                continue
+
+            # Skip very short descriptions (likely fragments, not real events)
+            if len(j_event.description.strip()) < 4:
+                continue
+
+            # Skip duplicates (same description already flagged)
+            desc_normalized = j_event.description.strip().lower()
+            if desc_normalized in seen_descriptions:
+                continue
+            seen_descriptions.add(desc_normalized)
+
             deviations.append(Deviation(
                 deviation_type=DeviationType.EXTRA_STEP,
                 severity=0.2,
@@ -237,6 +404,8 @@ class DeviationDetector:
         alignment: AlignmentResult,
     ) -> list[Deviation]:
         """Run the forward-chaining rule engine to detect additional deviations."""
+        self._last_firings = []  # Store for telemetry
+
         if self.rule_engine.rule_count == 0:
             return []
 
@@ -245,6 +414,7 @@ class DeviationDetector:
 
         # Run the rule engine
         firings = self.rule_engine.run(memory)
+        self._last_firings = firings
 
         # Extract deviation facts
         deviations = []
@@ -259,7 +429,10 @@ class DeviationDetector:
                 deviation_type=dev_type,
                 severity=fact.get("severity", 0.5),
                 explanation=fact.get("explanation", ""),
-                evidence={"rule_name": fact.get("rule_name", "")},
+                evidence={
+                    "rule_name": fact.get("rule_name", ""),
+                    "source": "forward_chaining_rule",
+                },
             ))
 
         return deviations

@@ -3,8 +3,14 @@ ontology:
   owl_file: "ontology/data/clinical_pathway.owl"
   reasoner: "hermit"  # hermit or pellet
 
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "${NEO4J_PASSWORD}"
+  database: "neo4j"
+
 knowledge_graph:
-  backend: "networkx"
+  backend: "neo4j"  # Set to "networkx" to run without Neo4j
 
 reasoning:
   temporal:
@@ -28,9 +34,31 @@ agents:
     model: "claude-sonnet-4-20250514"
     max_tokens: 4096
     temperature: 0.0
+  ingestion:
+    use_pipeline: true
+    confidence_threshold: 0.7
 
 fhir:
   version: "R4"
+
+mimic:
+  data_dir: "${MIMIC_DATA_DIR}"
+  batch_size: 50
+  max_concurrency: 3
+  rate_limit_rpm: 30
+  progress_db: "airflow/data/mimic_progress.db"
+  pathways:
+    - sepsis
+    - stroke
+    - diabetes
+
+airflow:
+  guideline_sources_path: "airflow/data/guideline_sources.json"
+  confidence_threshold: 0.3  # Low for testing — set to 0.8 for production
+  staging_dir: "airflow/data/staging"
+  schedule:
+    ingestion: "*/5 * * * *"  # Every 5 min for testing — set to @monthly for production
+    update_check: "*/5 * * * *"  # Every 5 min for testing — set to @daily for production
 
 evaluation:
   scenarios_dir: "evaluation/data/scenarios"

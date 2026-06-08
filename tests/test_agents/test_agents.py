@@ -21,6 +21,7 @@ from knowledge_graph.graph_models import (
     ClinicalEventType,
     DeviationType,
 )
+from knowledge_graph.base_graph import BaseClinicalGraph
 from knowledge_graph.pathway_graph import PathwayGraph
 from knowledge_graph.patient_journey_graph import PatientJourneyGraph
 
@@ -121,7 +122,7 @@ class TestEHRIngestionAgent:
         result = agent.execute(data)
         assert result.success
         journey = result.data
-        assert isinstance(journey, PatientJourneyGraph)
+        assert isinstance(journey, BaseClinicalGraph)
         assert journey.node_count() == 2
         assert journey.patient_id == "p001"
 
@@ -214,7 +215,7 @@ class TestPathwayParserAgent:
 
         assert result.success
         pathway = result.data
-        assert isinstance(pathway, PathwayGraph)
+        assert isinstance(pathway, BaseClinicalGraph)
         assert pathway.node_count() == 2
         assert pathway.edge_count() == 1
 

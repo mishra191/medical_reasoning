@@ -2,6 +2,12 @@
 .env
 *.key
 
+# Data files (large / downloaded / generated)
+archive*.zip
+*.csv.gz
+airflow/data/staging/
+airflow/data/mimic_progress.db
+
 # Python
 __pycache__/
 *.py[cod]

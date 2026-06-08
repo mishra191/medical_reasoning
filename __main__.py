@@ -8,8 +8,10 @@ def main():
         print("Usage: python -m medical_reasoning <command> [port]")
         print("")
         print("Commands:")
-        print("  api        Start the FastAPI REST API (default port 8000)")
-        print("  dashboard  Start the Streamlit dashboard (default port 8501)")
+        print("  api            Start the FastAPI REST API (default port 8000)")
+        print("  dashboard      Start the Streamlit dashboard (default port 8501)")
+        print("  init-neo4j     Initialize Neo4j with ontology, SNOMED, and pathways")
+        print("  ingest-mimic   Ingest MIMIC-IV discharge notes into Neo4j")
         sys.exit(1)
 
     command = sys.argv[1]
@@ -38,9 +40,20 @@ def main():
             "--server.headless", "true",
         ])
 
+    elif command == "ingest-mimic":
+        from scripts.ingest_mimic import main as mimic_main
+        sys.argv = [sys.argv[0]] + sys.argv[2:]
+        mimic_main()
+
+    elif command == "init-neo4j":
+        from scripts.init_neo4j import main as init_main
+        # Pass remaining args to the init script
+        sys.argv = [sys.argv[0]] + sys.argv[2:]
+        init_main()
+
     else:
         print(f"Unknown command: {command}")
-        print("Use 'api' or 'dashboard'")
+        print("Use 'api', 'dashboard', 'init-neo4j', or 'ingest-mimic'")
         sys.exit(1)
 
 

@@ -127,11 +127,15 @@ class LLMClient:
         # Try extracting from code block
         if "```json" in text:
             start = text.index("```json") + 7
-            end = text.index("```", start)
+            end = text.find("```", start)
+            if end == -1:
+                end = len(text)
             return json.loads(text[start:end].strip())
         if "```" in text:
             start = text.index("```") + 3
-            end = text.index("```", start)
+            end = text.find("```", start)
+            if end == -1:
+                end = len(text)
             return json.loads(text[start:end].strip())
         # Try finding first { to last }
         first_brace = text.find("{")

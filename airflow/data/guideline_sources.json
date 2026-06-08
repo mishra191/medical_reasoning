@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source_id": "ssc_sepsis_2024",
+      "name": "Surviving Sepsis Campaign Guidelines",
+      "url": "https://www.sccm.org/SurvivingSepsisCampaign/Guidelines/Adult-Patients",
+      "source_type": "pubmed",
+      "clinical_domain": "sepsis"
+    },
+    {
+      "source_id": "who_sepsis_2024",
+      "name": "WHO Sepsis Fact Sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+      "source_type": "who",
+      "clinical_domain": "sepsis"
+    },
+    {
+      "source_id": "nice_stroke_2024",
+      "name": "NICE Stroke Rehabilitation Guidelines",
+      "url": "https://www.nice.org.uk/guidance/ng236",
+      "source_type": "nice",
+      "clinical_domain": "stroke"
+    },
+    {
+      "source_id": "ada_diabetes_2024",
+      "name": "ADA Standards of Care in Diabetes",
+      "url": "https://professional.diabetes.org/standards-of-care",
+      "source_type": "pubmed",
+      "clinical_domain": "diabetes"
+    }
+  ]
+}

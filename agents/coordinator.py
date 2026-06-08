@@ -12,6 +12,7 @@ from agents.explanation_agent import ExplanationAgent
 from agents.llm_client import LLMClient
 from agents.pathway_parser_agent import PathwayParserAgent
 from knowledge_graph.graph_models import DeviationReport
+from knowledge_graph.base_graph import BaseClinicalGraph
 from knowledge_graph.pathway_graph import PathwayGraph
 from knowledge_graph.patient_journey_graph import PatientJourneyGraph
 
@@ -142,7 +143,10 @@ class PipelineCoordinator:
         self, pathway: PathwayGraph | str, results: dict
     ) -> Optional[PathwayGraph]:
         """Resolve pathway input — either use directly or parse with LLM."""
-        if isinstance(pathway, PathwayGraph):
+        if isinstance(pathway, (PathwayGraph, BaseClinicalGraph)):
+            return pathway
+        # Duck-type check for Streamlit class-reload edge case
+        if hasattr(pathway, "get_events") and hasattr(pathway, "topological_sort"):
             return pathway
 
         # Need LLM to parse guideline text
@@ -154,7 +158,10 @@ class PipelineCoordinator:
         self, journey: PatientJourneyGraph | dict | str, results: dict
     ) -> Optional[PatientJourneyGraph]:
         """Resolve journey input — use directly, parse structured, or LLM extract."""
-        if isinstance(journey, PatientJourneyGraph):
+        if isinstance(journey, (PatientJourneyGraph, BaseClinicalGraph)):
+            return journey
+        # Duck-type check for Streamlit class-reload edge case
+        if hasattr(journey, "get_events") and hasattr(journey, "add_event"):
             return journey
 
         result = self.ehr_ingestion.execute(journey)

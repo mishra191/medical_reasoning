@@ -1,0 +1,470 @@
+note_id,subject_id,hadm_id,note_type,note_seq,charttime,storetime,text
+1,50001,60001,DS,0,2025-01-15 08:00:00,2025-01-15 08:00:00,"History of Present Illness:
+62-year-old male presenting to the ED with fever, chills, and malaise for the past 14 hours. Patient reports dysuria and flank pain. Past medical history significant for diabetes, hypertension.
+
+Vital Signs:
+BP 104/37, HR 127, RR 24, Temp 38.6C, SpO2 89% on room air
+
+Labs:
+WBC 14.8, Lactate 3.5 mmol/L, Creatinine 2.3, Blood cultures drawn x2, Procalcitonin 3.3. Urinalysis positive for leukocyte esterase and nitrites.
+
+Medications:
+Vancomycin 1g IV started at 08:45
+Meropenem 1g IV started at 08:47
+Normal saline 30 mL/kg IV bolus initiated at 08:11
+
+Assessment:
+Sepsis secondary to urinary tract infection. Sepsis without organ dysfunction. Meeting SEP-1 criteria.
+
+Plan:
+Continue broad-spectrum antibiotics. Repeat lactate in 6 hours. Monitor urine output hourly. Repeat imaging if clinical worsening."
+2,50002,60002,DS,0,2025-01-16 08:00:00,2025-01-16 08:00:00,"History of Present Illness:
+66-year-old male presenting to the ED with fever, chills, and malaise for the past 30 hours. Patient reports dysuria and flank pain. Past medical history significant for diabetes, hypertension.
+
+Vital Signs:
+BP 92/46, HR 128, RR 22, Temp 40.1C, SpO2 95% on room air
+
+Labs:
+WBC 19.0, Lactate 2.6 mmol/L, Creatinine 3.4, Blood cultures drawn x2, Procalcitonin 20.2. Urinalysis positive for leukocyte esterase and nitrites.
+
+Medications:
+Vancomycin 1.5g IV started at 08:43
+Meropenem 1g IV started at 09:04
+Normal saline 30 mL/kg IV bolus initiated at 08:19
+
+Assessment:
+Sepsis secondary to urinary tract infection. Sepsis without organ dysfunction. Meeting SEP-1 criteria.
+
+Plan:
+Continue broad-spectrum antibiotics. Repeat lactate in 6 hours. Monitor urine output hourly. Repeat imaging if clinical worsening."
+3,50003,60003,DS,0,2025-01-17 08:00:00,2025-01-17 08:00:00,"History of Present Illness:
+85-year-old female transferred from nursing facility with altered mental status, productive cough, and fever x 16 days. Known history of CKD stage 3, atrial fibrillation.
+
+Vital Signs:
+BP 92/41, HR 107, RR 29, Temp 40.4C, SpO2 89% on room air
+
+Labs:
+WBC 19.9, Lactate 7.0 mmol/L, Blood cultures x2, Sputum culture sent. BMP: Cr 1.4, BUN 45. Chest X-ray shows right lower lobe infiltrate.
+
+Medications:
+Vancomycin 1g IV initiated at 08:33
+Azithromycin 500mg IV at 09:11
+Crystalloid resuscitation 30 mL/kg at 08:21
+
+Assessment:
+Sepsis secondary to community-acquired pneumonia. Severe sepsis with organ dysfunction.
+
+Plan:
+Continue antibiotics per CAP guidelines. Repeat lactate at 6 hours. Blood cultures pending. Repeat imaging if clinical worsening."
+4,50004,60004,DS,0,2025-01-18 08:00:00,2025-01-18 08:00:00,"History of Present Illness:
+58-year-old male transferred from nursing facility with altered mental status, productive cough, and fever x 42 days. Known history of CKD stage 3, atrial fibrillation.
+
+Vital Signs:
+BP 83/55, HR 121, RR 24, Temp 40.3C, SpO2 95% on room air
+
+Labs:
+WBC 13.9, Lactate 7.5 mmol/L, Blood cultures x2, Sputum culture sent. BMP: Cr 1.3, BUN 45. Chest X-ray shows right lower lobe infiltrate.
+
+Medications:
+Vancomycin 1.5g IV initiated at 08:42
+Azithromycin 500mg IV at 09:06
+Crystalloid resuscitation 30 mL/kg at 08:15
+
+Assessment:
+Sepsis secondary to community-acquired pneumonia. Severe sepsis with organ dysfunction.
+
+Plan:
+Continue antibiotics per CAP guidelines. Repeat lactate at 6 hours. Blood cultures pending. ICU admission for vasopressor support."
+5,50005,60005,DS,0,2025-01-19 08:00:00,2025-01-19 08:00:00,"History of Present Illness:
+69-year-old male transferred from nursing facility with altered mental status, productive cough, and fever x 35 days. Known history of CKD stage 3, atrial fibrillation.
+
+Vital Signs:
+BP 105/35, HR 97, RR 28, Temp 40.3C, SpO2 92% on room air
+
+Labs:
+WBC 22.0, Lactate 4.3 mmol/L, Blood cultures x2, Sputum culture sent. BMP: Cr 1.9, BUN 45. Chest X-ray shows right lower lobe infiltrate.
+
+Medications:
+Vancomycin 1g IV initiated at 08:18
+Azithromycin 500mg IV at 08:56
+Crystalloid resuscitation 30 mL/kg at 08:23
+
+Assessment:
+Sepsis secondary to community-acquired pneumonia. Severe sepsis with organ dysfunction.
+
+Plan:
+Continue antibiotics per CAP guidelines. Repeat lactate at 6 hours. Blood cultures pending. Repeat imaging if clinical worsening."
+6,50006,60006,DS,0,2025-01-20 08:00:00,2025-01-20 08:00:00,"History of Present Illness:
+55-year-old female presenting to the ED with fever, chills, and malaise for the past 39 hours. Patient reports dysuria and flank pain. Past medical history significant for diabetes, hypertension.
+
+Vital Signs:
+BP 108/45, HR 121, RR 18, Temp 38.7C, SpO2 93% on room air
+
+Labs:
+WBC 23.4, Lactate 5.2 mmol/L, Creatinine 3.1, Blood cultures drawn x2, Procalcitonin 16.8. Urinalysis positive for leukocyte esterase and nitrites.
+
+Medications:
+Vancomycin 1g IV started at 08:54
+Piperacillin-tazobactam 4.5g IV started at 09:09
+Normal saline 30 mL/kg IV bolus initiated at 08:08
+
+Assessment:
+Sepsis secondary to urinary tract infection. Severe sepsis with organ dysfunction. Meeting SEP-1 criteria.
+
+Plan:
+Continue broad-spectrum antibiotics. Repeat lactate in 6 hours. Monitor urine output hourly. Floor admission with close monitoring."
+7,50007,60007,DS,0,2025-01-21 08:00:00,2025-01-21 08:00:00,"History of Present Illness:
+58-year-old female transferred from nursing facility with altered mental status, productive cough, and fever x 18 days. Known history of CKD stage 3, atrial fibrillation.
+
+Vital Signs:
+BP 95/56, HR 113, RR 25, Temp 40.3C, SpO2 95% on room air
+
+Labs:
+WBC 13.6, Lactate 7.6 mmol/L, Blood cultures x2, Sputum culture sent. BMP: Cr 1.6, BUN 45. Chest X-ray shows right lower lobe infiltrate.
+
+Medications:
+Vancomycin 1g IV initiated at 08:27
+Azithromycin 500mg IV at 08:21
+Crystalloid resuscitation 30 mL/kg at 08:21
+
+Assessment:
+Sepsis secondary to community-acquired pneumonia. Severe sepsis with organ dysfunction.
+
+Plan:
+Continue antibiotics per CAP guidelines. Repeat lactate at 6 hours. Blood cultures pending. ICU admission for vasopressor support."
+8,50008,60008,DS,0,2025-01-15 08:00:00,2025-01-15 08:00:00,"History of Present Illness:
+89-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 05:17. Last known well at 04:17. Past medical history: hypertension, atrial fibrillation.
+
+Vital Signs:
+BP 170/105, HR 86, RR 17, Temp 36.6C, SpO2 99%
+
+NIHSS Assessment:
+Initial NIHSS score: 8. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:10: No hemorrhage identified. Hyperdense left MCA sign.
+CT Angiography at 08:12: No large vessel occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 200 mg/dL. INR 1.0.
+
+Medications:
+Alteplase (tPA) 0.9 mg/kg IV bolus + infusion started at 08:47
+
+Assessment:
+Acute ischemic stroke, left MCA territory. Door-to-CT time: 11 minutes. Door-to-needle time: 37 minutes.
+
+Plan:
+Admit to stroke unit. Start aspirin 325mg. Statin. Swallow evaluation."
+9,50009,60009,DS,0,2025-01-16 08:00:00,2025-01-16 08:00:00,"History of Present Illness:
+82-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 06:52. Last known well at 06:07. Past medical history: diabetes, hyperlipidemia.
+
+Vital Signs:
+BP 146/81, HR 94, RR 14, Temp 37.8C, SpO2 95%
+
+NIHSS Assessment:
+Initial NIHSS score: 9. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:11: No hemorrhage identified. No acute findings.
+CT Angiography at 08:28: Left M1 occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 132 mg/dL. INR 1.1.
+
+Medications:
+tPA not administered — outside window / contraindicated
+
+Assessment:
+Acute ischemic stroke, right MCA territory. Door-to-CT time: 10 minutes. tPA contraindicated.
+
+Plan:
+Admit to stroke unit. Start aspirin 325mg. Statin. Swallow evaluation."
+10,50010,60010,DS,0,2025-01-17 08:00:00,2025-01-17 08:00:00,"History of Present Illness:
+67-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 07:21. Last known well at 06:51. Past medical history: prior stroke, hypertension.
+
+Vital Signs:
+BP 143/81, HR 97, RR 21, Temp 37.2C, SpO2 98%
+
+NIHSS Assessment:
+Initial NIHSS score: 13. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:12: No hemorrhage identified. Early ischemic changes in left MCA territory.
+CT Angiography at 08:13: Left M1 occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 130 mg/dL. INR 0.9.
+
+Medications:
+tPA not administered — outside window / contraindicated
+
+Assessment:
+Acute ischemic stroke, posterior circulation. Door-to-CT time: 17 minutes. tPA contraindicated.
+
+Plan:
+Admit to stroke unit. Start aspirin 325mg. Statin. Swallow evaluation."
+11,50011,60011,DS,0,2025-01-18 08:00:00,2025-01-18 08:00:00,"History of Present Illness:
+88-year-old female brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 06:59. Last known well at 06:33. Past medical history: hypertension, atrial fibrillation.
+
+Vital Signs:
+BP 165/84, HR 79, RR 21, Temp 36.9C, SpO2 94%
+
+NIHSS Assessment:
+Initial NIHSS score: 14. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:17: No hemorrhage identified. Early ischemic changes in left MCA territory.
+CT Angiography at 08:13: Left M1 occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 92 mg/dL. INR 1.1.
+
+Medications:
+Alteplase (tPA) 0.9 mg/kg IV bolus + infusion started at 08:36
+
+Assessment:
+Acute ischemic stroke, left MCA territory. Door-to-CT time: 21 minutes. Door-to-needle time: 53 minutes.
+
+Plan:
+Admit to neuro ICU. Permissive hypertension. Repeat NIHSS q4h. Neurology following."
+12,50012,60012,DS,0,2025-01-19 08:00:00,2025-01-19 08:00:00,"History of Present Illness:
+90-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 07:14. Last known well at 06:57. Past medical history: diabetes, hyperlipidemia.
+
+Vital Signs:
+BP 196/83, HR 95, RR 16, Temp 36.9C, SpO2 98%
+
+NIHSS Assessment:
+Initial NIHSS score: 13. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:08: No hemorrhage identified. Hyperdense left MCA sign.
+CT Angiography at 08:27: No large vessel occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 143 mg/dL. INR 1.2.
+
+Medications:
+Alteplase (tPA) 0.9 mg/kg IV bolus + infusion started at 08:35
+
+Assessment:
+Acute ischemic stroke, left MCA territory. Door-to-CT time: 12 minutes. Door-to-needle time: 45 minutes.
+
+Plan:
+Admit to stroke unit. Start aspirin 325mg. Statin. Swallow evaluation."
+13,50013,60013,DS,0,2025-01-20 08:00:00,2025-01-20 08:00:00,"History of Present Illness:
+83-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 06:05. Last known well at 05:11. Past medical history: hypertension, atrial fibrillation.
+
+Vital Signs:
+BP 197/84, HR 94, RR 14, Temp 37.6C, SpO2 98%
+
+NIHSS Assessment:
+Initial NIHSS score: 21. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:07: No hemorrhage identified. No acute findings.
+CT Angiography at 08:18: Left M1 occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 231 mg/dL. INR 1.0.
+
+Medications:
+Alteplase (tPA) 0.9 mg/kg IV bolus + infusion started at 08:45
+
+Assessment:
+Acute ischemic stroke, left MCA territory. Door-to-CT time: 31 minutes. Door-to-needle time: 32 minutes.
+
+Plan:
+Admit to neuro ICU. Permissive hypertension. Repeat NIHSS q4h. Neurology following."
+14,50014,60014,DS,0,2025-01-21 08:00:00,2025-01-21 08:00:00,"History of Present Illness:
+66-year-old male brought by EMS with acute onset right-sided weakness and aphasia. Symptom onset at 05:39. Last known well at 04:47. Past medical history: diabetes, hyperlipidemia.
+
+Vital Signs:
+BP 195/103, HR 75, RR 18, Temp 36.7C, SpO2 99%
+
+NIHSS Assessment:
+Initial NIHSS score: 17. Notable for right facial droop, right arm and leg weakness, aphasia.
+
+Imaging:
+CT Head without contrast at 08:06: No hemorrhage identified. No acute findings.
+CT Angiography at 08:16: Right M2 occlusion.
+
+Labs:
+CBC, BMP, coagulation studies, glucose 117 mg/dL. INR 1.1.
+
+Medications:
+tPA not administered — outside window / contraindicated
+
+Assessment:
+Acute ischemic stroke, right MCA territory. Door-to-CT time: 19 minutes. tPA contraindicated.
+
+Plan:
+Admit to neuro ICU. Permissive hypertension. Repeat NIHSS q4h. Neurology following."
+15,50015,60015,DS,0,2025-01-15 08:00:00,2025-01-15 08:00:00,"History of Present Illness:
+57-year-old female presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports numbness in feet. Currently on metformin 1000mg BID. Reports good medication compliance. Past medical history includes CKD stage 2, hyperlipidemia.
+
+Vital Signs:
+BP 131/88, HR 73, Weight 72 kg, BMI 26.8
+
+Labs:
+HbA1c: 10.0%. Fasting glucose: 211 mg/dL. Creatinine: 1.2. eGFR: 80. Lipid panel: Total cholesterol 200, LDL 135, HDL 49, Triglycerides 361.
+Urine albumin-to-creatinine ratio: 69 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, poorly controlled. Mild nonproliferative diabetic retinopathy.
+
+Physical Exam:
+Diabetic foot exam: callus formation on right great toe. Monofilament testing: normal. Pedal pulses 1+ bilaterally.
+
+Plan:
+Increase metformin to 1000mg BID. Add SGLT2 inhibitor. Recheck HbA1c in 3 months.
+
+Referrals:
+Endocrinology consult for insulin management
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation not applicable — non-smoker."
+16,50016,60016,DS,0,2025-01-16 08:00:00,2025-01-16 08:00:00,"History of Present Illness:
+62-year-old female presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports numbness in feet. Currently on insulin glargine 20 units nightly. Reports good medication compliance. Past medical history includes peripheral neuropathy, retinopathy.
+
+Vital Signs:
+BP 139/86, HR 74, Weight 112 kg, BMI 31.9
+
+Labs:
+HbA1c: 6.9%. Fasting glucose: 203 mg/dL. Creatinine: 1.6. eGFR: 65. Lipid panel: Total cholesterol 176, LDL 104, HDL 43, Triglycerides 294.
+Urine albumin-to-creatinine ratio: 99 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, adequately controlled. Microalbuminuria present.
+
+Physical Exam:
+Diabetic foot exam: callus formation on right great toe. Monofilament testing: decreased at 3 sites. Pedal pulses 1+ bilaterally.
+
+Plan:
+Continue current regimen. HbA1c at goal. Annual labs and eye exam.
+
+Referrals:
+Ophthalmology for dilated eye exam
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation not applicable — non-smoker."
+17,50017,60017,DS,0,2025-01-17 08:00:00,2025-01-17 08:00:00,"History of Present Illness:
+63-year-old female presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports fatigue and blurred vision. Currently on insulin glargine 20 units nightly. Reports good medication compliance. Past medical history includes CKD stage 2, hyperlipidemia.
+
+Vital Signs:
+BP 152/91, HR 85, Weight 109 kg, BMI 30.7
+
+Labs:
+HbA1c: 10.2%. Fasting glucose: 292 mg/dL. Creatinine: 1.1. eGFR: 49. Lipid panel: Total cholesterol 188, LDL 105, HDL 34, Triglycerides 112.
+Urine albumin-to-creatinine ratio: 33 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, poorly controlled. No evidence of retinopathy or nephropathy.
+
+Physical Exam:
+Diabetic foot exam: decreased sensation in toes bilaterally. Monofilament testing: absent at metatarsal heads. Pedal pulses 2+ bilaterally.
+
+Plan:
+Start insulin glargine 10 units nightly. Continue metformin. Diabetes education referral.
+
+Referrals:
+Podiatry referral
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation discussed — patient not ready to quit."
+18,50018,60018,DS,0,2025-01-18 08:00:00,2025-01-18 08:00:00,"History of Present Illness:
+35-year-old male presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports no new complaints. Currently on metformin 1000mg BID. Reports good medication compliance. Past medical history includes peripheral neuropathy, retinopathy.
+
+Vital Signs:
+BP 153/84, HR 66, Weight 105 kg, BMI 29.2
+
+Labs:
+HbA1c: 11.4%. Fasting glucose: 131 mg/dL. Creatinine: 1.3. eGFR: 81. Lipid panel: Total cholesterol 219, LDL 165, HDL 46, Triglycerides 386.
+Urine albumin-to-creatinine ratio: 172 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, poorly controlled. Mild nonproliferative diabetic retinopathy.
+
+Physical Exam:
+Diabetic foot exam: callus formation on right great toe. Monofilament testing: absent at metatarsal heads. Pedal pulses diminished on right.
+
+Plan:
+Start insulin glargine 10 units nightly. Continue metformin. Diabetes education referral.
+
+Referrals:
+Endocrinology consult for insulin management
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation not applicable — non-smoker."
+19,50019,60019,DS,0,2025-01-19 08:00:00,2025-01-19 08:00:00,"History of Present Illness:
+75-year-old female presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports polyuria and polydipsia. Currently on insulin glargine 20 units nightly. Admits to missing doses frequently. Past medical history includes hypertension, obesity.
+
+Vital Signs:
+BP 137/80, HR 75, Weight 127 kg, BMI 34.2
+
+Labs:
+HbA1c: 7.8%. Fasting glucose: 135 mg/dL. Creatinine: 1.0. eGFR: 54. Lipid panel: Total cholesterol 248, LDL 99, HDL 52, Triglycerides 209.
+Urine albumin-to-creatinine ratio: 42 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, suboptimally controlled. Mild nonproliferative diabetic retinopathy.
+
+Physical Exam:
+Diabetic foot exam: decreased sensation in toes bilaterally. Monofilament testing: decreased at 3 sites. Pedal pulses diminished on right.
+
+Plan:
+Start insulin glargine 10 units nightly. Continue metformin. Diabetes education referral.
+
+Referrals:
+Podiatry referral
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation counseling provided."
+20,50020,60020,DS,0,2025-01-20 08:00:00,2025-01-20 08:00:00,"History of Present Illness:
+35-year-old female presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports no new complaints. Currently on metformin 500mg BID and glipizide 5mg daily. Reports difficulty affording medications. Past medical history includes peripheral neuropathy, retinopathy.
+
+Vital Signs:
+BP 154/95, HR 84, Weight 127 kg, BMI 28.7
+
+Labs:
+HbA1c: 11.7%. Fasting glucose: 156 mg/dL. Creatinine: 1.1. eGFR: 61. Lipid panel: Total cholesterol 163, LDL 129, HDL 40, Triglycerides 307.
+Urine albumin-to-creatinine ratio: 94 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, poorly controlled. Mild nonproliferative diabetic retinopathy.
+
+Physical Exam:
+Diabetic foot exam: intact sensation bilaterally. Monofilament testing: absent at metatarsal heads. Pedal pulses diminished on right.
+
+Plan:
+Increase metformin to 1000mg BID. Add SGLT2 inhibitor. Recheck HbA1c in 3 months.
+
+Referrals:
+Podiatry referral
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation discussed — patient not ready to quit."
+21,50021,60021,DS,0,2025-01-21 08:00:00,2025-01-21 08:00:00,"History of Present Illness:
+38-year-old male presenting for follow-up of Type 2 Diabetes Mellitus. Patient reports fatigue and blurred vision. Currently on metformin 500mg BID and glipizide 5mg daily. Admits to missing doses frequently. Past medical history includes CKD stage 2, hyperlipidemia.
+
+Vital Signs:
+BP 144/78, HR 89, Weight 130 kg, BMI 39.1
+
+Labs:
+HbA1c: 7.9%. Fasting glucose: 164 mg/dL. Creatinine: 1.8. eGFR: 60. Lipid panel: Total cholesterol 162, LDL 175, HDL 47, Triglycerides 126.
+Urine albumin-to-creatinine ratio: 189 mg/g.
+
+Assessment:
+Type 2 Diabetes Mellitus, suboptimally controlled. No evidence of retinopathy or nephropathy.
+
+Physical Exam:
+Diabetic foot exam: callus formation on right great toe. Monofilament testing: normal. Pedal pulses diminished on right.
+
+Plan:
+Increase metformin to 1000mg BID. Add SGLT2 inhibitor. Recheck HbA1c in 3 months.
+
+Referrals:
+Ophthalmology for dilated eye exam
+
+Counseling:
+Dietary counseling provided regarding carbohydrate counting and Mediterranean diet. Exercise prescription: 150 minutes moderate aerobic activity per week. Smoking cessation counseling provided."

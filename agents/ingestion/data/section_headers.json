@@ -1,0 +1,105 @@
+{
+  "patterns": {
+    "hpi": [
+      "history of present illness",
+      "hpi",
+      "chief complaint",
+      "presenting complaint",
+      "reason for visit",
+      "reason for admission"
+    ],
+    "assessment": [
+      "assessment",
+      "impression",
+      "clinical impression",
+      "diagnosis",
+      "diagnoses",
+      "assessment and plan",
+      "a/p"
+    ],
+    "plan": [
+      "plan",
+      "treatment plan",
+      "management plan",
+      "disposition"
+    ],
+    "medications": [
+      "medications",
+      "medication list",
+      "current medications",
+      "medications on admission",
+      "discharge medications",
+      "home medications",
+      "meds"
+    ],
+    "labs": [
+      "labs",
+      "laboratory",
+      "laboratory results",
+      "lab results",
+      "laboratory data",
+      "lab values"
+    ],
+    "vitals": [
+      "vital signs",
+      "vitals",
+      "vs"
+    ],
+    "procedures": [
+      "procedures",
+      "procedures performed",
+      "operations",
+      "interventions"
+    ],
+    "imaging": [
+      "imaging",
+      "radiology",
+      "imaging results",
+      "radiology results",
+      "x-ray",
+      "ct scan",
+      "mri"
+    ],
+    "discharge_summary": [
+      "discharge summary",
+      "discharge diagnosis",
+      "discharge instructions",
+      "discharge condition"
+    ],
+    "history": [
+      "past medical history",
+      "pmh",
+      "medical history",
+      "surgical history",
+      "past surgical history",
+      "psh"
+    ],
+    "physical_exam": [
+      "physical exam",
+      "physical examination",
+      "pe",
+      "exam",
+      "examination"
+    ],
+    "review_of_systems": [
+      "review of systems",
+      "ros"
+    ],
+    "allergies": [
+      "allergies",
+      "drug allergies",
+      "nkda",
+      "allergy list"
+    ],
+    "social_history": [
+      "social history",
+      "sh",
+      "social hx"
+    ],
+    "family_history": [
+      "family history",
+      "fh",
+      "family hx"
+    ]
+  }
+}

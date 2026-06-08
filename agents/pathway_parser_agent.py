@@ -14,6 +14,7 @@ from knowledge_graph.graph_models import (
     TemporalConstraint,
     TemporalRelation,
 )
+from knowledge_graph.graph_factory import create_pathway_graph
 from knowledge_graph.pathway_graph import PathwayGraph
 
 SYSTEM_PROMPT = """You are a clinical pathway extraction specialist. Given clinical guideline text,
@@ -104,7 +105,7 @@ class PathwayParserAgent(BaseAgent):
 
     def _build_pathway(self, parsed: dict) -> PathwayGraph:
         """Convert parsed JSON into a PathwayGraph."""
-        pathway = PathwayGraph(
+        pathway = create_pathway_graph(
             pathway_id=parsed.get("pathway_id", "parsed_pathway"),
             pathway_name=parsed.get("pathway_name", "Parsed Pathway"),
         )

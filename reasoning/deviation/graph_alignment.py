@@ -91,11 +91,17 @@ class GraphAligner:
             best_match = None
             best_confidence = 0.0
 
+
+            # i believe the event id is nothing but the snomed code.
+
             for j_event in journey_events:
                 if j_event.event_id in matched_journey_ids:
                     continue
 
+                # mattch sonmed code and the description and then tell the
+                # confidence score
                 confidence = self._compute_match_score(p_event, j_event)
+
                 if confidence > best_confidence:
                     best_confidence = confidence
                     best_match = j_event
@@ -118,14 +124,21 @@ class GraphAligner:
             if p_event.event_id in matched_pathway_ids:
                 continue
 
+            # iterate on all the journey events
+
             for j_event in journey_events:
                 if j_event.event_id in matched_journey_ids:
                     continue
 
+                # if the type of the event is matching
+                # then check the similarity of the event
+
                 if p_event.event_type == j_event.event_type:
+
                     desc_sim = self._description_similarity(
                         p_event.description, j_event.description
                     )
+
                     if desc_sim >= 0.3:
                         result.matches.append(NodeMatch(
                             pathway_event=p_event,

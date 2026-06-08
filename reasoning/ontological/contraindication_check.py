@@ -39,6 +39,7 @@ class ContraindicationChecker:
         med_events = journey.get_events_by_type(
             ClinicalEventType.MEDICATION_ADMINISTRATION
         )
+
         med_events.extend(
             journey.get_events_by_type(ClinicalEventType.MEDICATION_ORDER)
         )

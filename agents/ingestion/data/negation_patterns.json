@@ -1,0 +1,35 @@
+{
+  "pre_negation_triggers": [
+    {"phrase": "no", "scope": "right", "max_window": 5},
+    {"phrase": "no evidence of", "scope": "right", "max_window": 5},
+    {"phrase": "denies", "scope": "right", "max_window": 5},
+    {"phrase": "denied", "scope": "right", "max_window": 5},
+    {"phrase": "negative for", "scope": "right", "max_window": 5},
+    {"phrase": "without", "scope": "right", "max_window": 5},
+    {"phrase": "not", "scope": "right", "max_window": 3},
+    {"phrase": "never", "scope": "right", "max_window": 5},
+    {"phrase": "absence of", "scope": "right", "max_window": 5},
+    {"phrase": "rules out", "scope": "right", "max_window": 5},
+    {"phrase": "ruled out", "scope": "right", "max_window": 5},
+    {"phrase": "unlikely", "scope": "right", "max_window": 3},
+    {"phrase": "no signs of", "scope": "right", "max_window": 5},
+    {"phrase": "no symptoms of", "scope": "right", "max_window": 5},
+    {"phrase": "no history of", "scope": "right", "max_window": 5},
+    {"phrase": "resolved", "scope": "right", "max_window": 3},
+    {"phrase": "free of", "scope": "right", "max_window": 5},
+    {"phrase": "absent", "scope": "left", "max_window": 3}
+  ],
+  "post_negation_triggers": [
+    {"phrase": "is absent", "scope": "left", "max_window": 5},
+    {"phrase": "was ruled out", "scope": "left", "max_window": 5},
+    {"phrase": "has been excluded", "scope": "left", "max_window": 5},
+    {"phrase": "not present", "scope": "left", "max_window": 3},
+    {"phrase": "not found", "scope": "left", "max_window": 3},
+    {"phrase": "not seen", "scope": "left", "max_window": 3},
+    {"phrase": "not detected", "scope": "left", "max_window": 3}
+  ],
+  "termination_triggers": [
+    "but", "however", "although", "except", "apart from",
+    "aside from", "nevertheless", "yet", "though", "which"
+  ]
+}

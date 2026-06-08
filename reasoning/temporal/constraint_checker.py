@@ -42,11 +42,19 @@ class TemporalConstraintChecker:
         Returns:
             TemporalCheckResult with violations and statistics.
         """
+
+        # add all temporal constraints
         result = TemporalCheckResult()
         constraints = pathway.get_temporal_constraints()
         result.total_constraints = len(constraints)
 
+        # for every constraints in pathway - check the constraints in journey
+        # then specify if the source constrainsts and destination constrainsts are following
+        # the same constraints which is specified in the pathway
+
+        # map with source journey id with target journey id
         for constraint in constraints:
+
             source_journey_id = event_mapping.get(constraint.source_event_id)
             target_journey_id = event_mapping.get(constraint.target_event_id)
 
@@ -93,11 +101,18 @@ class TemporalConstraintChecker:
         delta = (target_event.timestamp - source_event.timestamp).total_seconds() / 60.0
 
         # Create intervals for Allen's algebra
+
+        # convert this into source time in Allen's format
+        # convert this into destination time in Allen's format..
+
         source_interval = self._event_to_interval(source_event)
         target_interval = self._event_to_interval(target_event)
+
+        # what exactly is the relationship between source and destination event from temporal point
         actual_relation = compute_relation(source_interval, target_interval)
 
         # Check relation compatibility
+        # check if the present relationship is OK or it violates the relationship
         relation_ok = self._check_relation_compatible(
             constraint.relation, actual_relation
         )
@@ -107,15 +122,18 @@ class TemporalConstraintChecker:
         violation_magnitude = 0.0
 
         if constraint.relation == TemporalRelation.BEFORE:
+
             if delta < 0:
                 # Target happened before source - wrong order!
                 relation_ok = False
                 violation_magnitude = abs(delta)
+
             elif constraint.max_duration_minutes is not None:
                 max_with_tolerance = constraint.max_duration_minutes + self.tolerance_minutes
                 if delta > max_with_tolerance:
                     timing_ok = False
                     violation_magnitude = delta - constraint.max_duration_minutes
+
             if constraint.min_duration_minutes is not None:
                 min_with_tolerance = max(0, constraint.min_duration_minutes - self.tolerance_minutes)
                 if delta < min_with_tolerance:
